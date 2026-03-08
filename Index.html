@@ -1,0 +1,1817 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filmer – منصتك السينمائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --bg: #080810;
+  --surface: rgba(15,15,28,0.85);
+  --surface-elevated: rgba(22,22,40,0.95);
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --accent: #e8315c;
+  --accent-dark: #4f0413;
+  --accent-glow: rgba(232,49,92,0.45);
+  --gold: #FFD700;
+  --text: #FFFFFF;
+  --text-secondary: rgba(255,255,255,0.68);
+  --text-muted: rgba(255,255,255,0.42);
+  --ease-dramatic: cubic-bezier(0.87,0,0.13,1);
+  --ease-smooth: cubic-bezier(0.4,0,0.2,1);
+  --ease-bounce: cubic-bezier(0.68,-0.55,0.265,1.55);
+  --anime-primary: #7B2FFF;
+  --anime-secondary: #FF6B9D;
+  --anime-glow: rgba(123,47,255,0.5);
+  --series-primary: #00B8D9;
+  --series-secondary: #00E5A0;
+  --series-glow: rgba(0,184,217,0.45);
+  --movie-primary: #FF6B35;
+  --movie-secondary: #FFD93D;
+  --movie-glow: rgba(255,107,53,0.45);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Cairo', 'Tajawal', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+
+/* ─── PAGES SYSTEM ─── */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ─── BACKGROUND ─── */
+.site-bg { position: fixed; inset: 0; z-index: -3; background: var(--bg); }
+.bg-orbs { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+.bg-orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.18; animation: orbFloat 15s ease-in-out infinite alternate; }
+.bg-orb-1 { width: 700px; height: 700px; background: var(--accent); top: -200px; right: -150px; animation-delay: 0s; }
+.bg-orb-2 { width: 500px; height: 500px; background: #1a0a3e; bottom: 20%; left: -100px; animation-delay: 5s; }
+.bg-orb-3 { width: 400px; height: 400px; background: #0a1f3e; top: 50%; right: 20%; animation-delay: 10s; }
+@keyframes orbFloat { from { transform: translate(0,0) scale(1); } to { transform: translate(40px, 60px) scale(1.1); } }
+.noise { position: fixed; inset: 0; z-index: -1; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+
+/* ─── NAVIGATION ─── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; justify-content: space-between; align-items: center; padding: 22px 5%; transition: all 0.4s var(--ease-smooth); background: linear-gradient(180deg, rgba(8,8,16,0.9) 0%, transparent 100%); }
+nav.scrolled { padding: 14px 5%; background: rgba(8,8,16,0.97); backdrop-filter: blur(24px); border-bottom: 1px solid var(--glass-border); box-shadow: 0 4px 40px rgba(0,0,0,0.5); }
+.brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
+.brand-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--accent) 0%, #7B1230 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 24px var(--accent-glow); transition: transform 0.4s var(--ease-bounce); }
+.brand:hover .brand-icon { transform: rotate(15deg) scale(1.1); }
+.brand-text { font-size: 26px; font-weight: 900; letter-spacing: -1px; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 15px; font-weight: 600; position: relative; padding: 6px 0; transition: color 0.3s; cursor: pointer; }
+.nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s var(--ease-dramatic); box-shadow: 0 0 8px var(--accent-glow); }
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary); font-size: 17px; transition: all 0.3s; position: relative; }
+.nav-btn:hover { color: #fff; border-color: var(--accent); background: rgba(232,49,92,0.12); transform: translateY(-2px); box-shadow: 0 4px 20px var(--accent-glow); }
+.nav-btn .badge { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; background: var(--accent); border-radius: 50%; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); }
+
+/* ─── SIDEBAR ─── */
+.sidebar-overlay { position: fixed; inset: 0; z-index: 800; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.sidebar-overlay.active { opacity: 1; pointer-events: all; }
+.sidebar { position: fixed; top: 0; right: -360px; width: 360px; height: 100vh; background: rgba(12,12,24,0.98); border-left: 1px solid var(--glass-border); z-index: 900; display: flex; flex-direction: column; transition: right 0.45s var(--ease-dramatic); box-shadow: -20px 0 80px rgba(0,0,0,0.6); }
+.sidebar.active { right: 0; }
+.sidebar-header { padding: 28px 28px 24px; border-bottom: 1px solid var(--glass-border); background: linear-gradient(135deg, rgba(232,49,92,0.08) 0%, transparent 100%); display: flex; align-items: center; justify-content: space-between; }
+.sb-brand { display: flex; align-items: center; gap: 12px; }
+.sb-brand-icon { width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent) 0%, #7B1230 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 20px var(--accent-glow); }
+.sb-brand-name { font-size: 22px; font-weight: 900; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.sb-close { width: 38px; height: 38px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-secondary); font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+.sb-close:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: rotate(90deg); }
+.sidebar-body { flex: 1; overflow-y: auto; padding: 16px 0; }
+.sidebar-body::-webkit-scrollbar { width: 4px; }
+.sidebar-body::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+.sb-section { padding: 20px 28px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.sb-section-title { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.sb-section-title i { color: var(--accent); }
+.sb-menu { list-style: none; }
+.sb-menu li { margin-bottom: 4px; }
+.sb-menu a { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border-radius: 12px; color: var(--text-secondary); text-decoration: none; font-size: 15px; font-weight: 500; transition: all 0.3s; cursor: pointer; }
+.sb-menu a:hover { background: var(--glass); color: #fff; transform: translateX(-6px); }
+.sb-menu a i { width: 22px; text-align: center; font-size: 17px; color: var(--accent); }
+.sb-menu a.anime-link i { color: var(--anime-primary); }
+.sb-menu a.anime-link:hover { background: rgba(123,47,255,0.1); }
+.sb-menu a.series-link i { color: var(--series-primary); }
+.sb-menu a.series-link:hover { background: rgba(0,184,217,0.1); }
+.sb-menu a.movie-link i { color: var(--movie-primary); }
+.sb-menu a.movie-link:hover { background: rgba(255,107,53,0.1); }
+.sidebar-footer { padding: 20px 28px; border-top: 1px solid var(--glass-border); }
+.sb-user { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 14px; cursor: pointer; transition: all 0.3s; }
+.sb-user:hover { border-color: var(--accent); background: rgba(232,49,92,0.08); }
+.sb-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #7B1230); display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+.sb-user-name { font-weight: 700; font-size: 14px; }
+.sb-user-sub { font-size: 12px; color: var(--text-muted); }
+
+/* ─── HERO ─── */
+.hero { position: relative; height: 100vh; min-height: 650px; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(232,49,92,0.12) 0%, rgba(123,47,255,0.08) 50%, rgba(0,184,217,0.06) 100%); }
+.hero-image-wrap { position: absolute; inset: 0; }
+.hero-image-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.45; animation: heroZoom 20s ease-in-out infinite alternate; filter: saturate(1.2); }
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.hero-image-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,16,0.97) 0%, rgba(8,8,16,0.6) 45%, transparent 75%), linear-gradient(0deg, rgba(8,8,16,1) 0%, transparent 45%); }
+.hero-content { position: relative; z-index: 2; padding: 0 6% 80px; max-width: 680px; animation: heroIn 1s var(--ease-dramatic) both; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(232,49,92,0.25), rgba(79,4,19,0.15)); border: 1px solid rgba(232,49,92,0.5); padding: 7px 16px; border-radius: 30px; font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 22px; animation: glowBlink 2.5s ease-in-out infinite; }
+@keyframes glowBlink { 0%, 100% { box-shadow: 0 0 8px rgba(232,49,92,0.25); } 50% { box-shadow: 0 0 20px rgba(232,49,92,0.6); } }
+.hero-title { font-size: clamp(36px, 4.5vw, 62px); font-weight: 900; line-height: 1.08; margin-bottom: 18px; letter-spacing: -1.5px; }
+.hero-title span { background: linear-gradient(135deg, var(--accent) 0%, #ff7a9a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-tags { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.hero-tag { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.hero-rating { color: var(--gold); font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+.hero-desc { font-size: 16px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 32px; max-width: 520px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-play { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; padding: 15px 32px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; font-family: inherit; box-shadow: 0 4px 24px var(--accent-glow); transition: all 0.3s var(--ease-smooth); }
+.btn-play:hover { transform: translateY(-3px); box-shadow: 0 12px 40px var(--accent-glow); background: linear-gradient(135deg, var(--accent), #ff4d7a); }
+.btn-info { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08); color: #fff; padding: 15px 32px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; border: 1px solid rgba(255,255,255,0.15); font-family: inherit; backdrop-filter: blur(10px); transition: all 0.3s; }
+.btn-info:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); transform: translateY(-3px); }
+.hero-dots { position: absolute; bottom: 30px; right: 6%; display: flex; gap: 8px; z-index: 3; }
+.hero-dot { width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.3s; border: none; }
+.hero-dot.active { width: 28px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+
+/* ─── STATS ─── */
+.stats-row { display: flex; justify-content: center; gap: 0; background: rgba(0,0,0,0.4); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+.stat-item { flex: 1; max-width: 220px; text-align: center; padding: 28px 20px; position: relative; transition: background 0.3s; }
+.stat-item:hover { background: rgba(232,49,92,0.05); }
+.stat-item:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 25%; height: 50%; width: 1px; background: var(--glass-border); }
+.stat-num { font-size: 2.4em; font-weight: 900; line-height: 1; background: linear-gradient(135deg, var(--accent), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stat-label { font-size: 13px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+
+/* ─── GENRES ─── */
+.genres-strip { display: flex; gap: 10px; padding: 22px 5%; overflow-x: auto; scrollbar-width: none; }
+.genres-strip::-webkit-scrollbar { display: none; }
+.genre-pill { flex: 0 0 auto; padding: 10px 22px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 30px; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-family: inherit; }
+.genre-pill:hover, .genre-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 18px var(--accent-glow); }
+
+/* ─── FILTER BAR ─── */
+.filter-bar { padding: 20px 5%; background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--glass-border); }
+.filter-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto auto auto; gap: 12px; align-items: center; }
+.search-wrap { position: relative; }
+.search-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+.filter-input { width: 100%; padding: 13px 44px 13px 18px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; color: #fff; font-size: 14px; font-family: inherit; transition: all 0.3s; }
+.filter-input:focus { outline: none; border-color: var(--accent); background: rgba(232,49,92,0.05); box-shadow: 0 0 0 3px rgba(232,49,92,0.12); }
+.filter-input::placeholder { color: var(--text-muted); }
+.filter-select { padding: 13px 18px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; color: #fff; font-size: 14px; font-family: inherit; cursor: pointer; transition: all 0.3s; min-width: 140px; }
+.filter-select:focus { outline: none; border-color: var(--accent); }
+.filter-select option { background: #14141e; }
+.filter-btn { padding: 13px 22px; background: var(--accent); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.3s; white-space: nowrap; }
+.filter-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px var(--accent-glow); }
+
+/* ─── SECTIONS ─── */
+.section { padding: 50px 5%; }
+.section-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.section-title { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+.section-title::before { content: ''; width: 4px; height: 26px; border-radius: 2px; flex-shrink: 0; }
+.section-title.default::before { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+.section-link { font-size: 13px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.3s; text-decoration: none; background: none; border: none; font-family: inherit; }
+.section-link:hover { color: var(--accent); gap: 10px; }
+
+/* ─── HORIZONTAL ROW ─── */
+.h-row { display: flex; gap: 18px; overflow-x: auto; padding: 10px 2px 20px; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.h-row::-webkit-scrollbar { display: none; }
+
+/* ─── CARD ─── */
+.card { flex: 0 0 auto; width: 200px; border-radius: 16px; overflow: hidden; background: var(--surface); cursor: pointer; position: relative; transition: all 0.4s var(--ease-smooth); scroll-snap-align: start; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+.card:hover { transform: translateY(-12px) scale(1.03); box-shadow: 0 24px 50px rgba(0,0,0,0.5); z-index: 10; }
+.card-poster { position: relative; width: 100%; aspect-ratio: 2/3; overflow: hidden; }
+.card-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-smooth); }
+.card:hover .card-poster img { transform: scale(1.1); }
+.card-rating { position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg, var(--gold), #FFA500); color: #000; padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 3px; box-shadow: 0 3px 12px rgba(0,0,0,0.4); z-index: 2; }
+.card-type-badge { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; z-index: 2; }
+.card-type-badge.anime { background: rgba(123,47,255,0.9); }
+.card-type-badge.series { background: rgba(0,184,217,0.9); }
+.card-type-badge.movie { background: rgba(232,49,92,0.9); }
+.card-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,8,16,0.96) 0%, transparent 55%); display: flex; align-items: flex-end; padding: 16px; opacity: 0; transition: opacity 0.3s; }
+.card:hover .card-overlay { opacity: 1; }
+.card-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0.7); width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; opacity: 0; transition: all 0.3s var(--ease-bounce); box-shadow: 0 4px 20px var(--accent-glow); }
+.card:hover .card-play { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.card-info { padding: 14px; background: var(--surface); }
+.card-title { font-size: 14px; font-weight: 700; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-sub { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+
+/* ─── TOP 10 ─── */
+.top10-card { flex: 0 0 auto; width: 170px; position: relative; cursor: pointer; transition: transform 0.4s var(--ease-smooth); padding-bottom: 10px; }
+.top10-card:hover { transform: scale(1.06) translateY(-6px); }
+.top10-num { position: absolute; bottom: 0; left: -10px; font-size: 105px; font-weight: 900; color: transparent; -webkit-text-stroke: 2.5px rgba(255,255,255,0.08); line-height: 1; z-index: 2; pointer-events: none; transition: all 0.3s; }
+.top10-card:hover .top10-num { -webkit-text-stroke: 2.5px var(--accent); filter: drop-shadow(0 0 20px var(--accent-glow)); }
+.top10-poster { margin-left: 12px; border-radius: 14px; overflow: hidden; aspect-ratio: 2/3; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.top10-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.top10-card:hover .top10-poster img { transform: scale(1.08); }
+
+/* ─── WORLD SECTIONS ─── */
+.anime-world { position: relative; overflow: hidden; padding: 70px 5%; background: linear-gradient(135deg, rgba(123,47,255,0.08) 0%, transparent 50%), linear-gradient(225deg, rgba(255,107,157,0.06) 0%, transparent 50%); }
+.anime-world::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 10% 50%, rgba(123,47,255,0.15) 0%, transparent 40%), radial-gradient(circle at 90% 30%, rgba(255,107,157,0.1) 0%, transparent 35%); pointer-events: none; }
+.anime-world-deco { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--anime-primary), var(--anime-secondary), transparent); opacity: 0.7; }
+.anime-world .section-title::before { background: linear-gradient(135deg, var(--anime-primary), var(--anime-secondary)); box-shadow: 0 0 12px var(--anime-glow); }
+.anime-world .world-tag { background: rgba(123,47,255,0.15); border: 1px solid rgba(123,47,255,0.4); color: var(--anime-secondary); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.anime-world .section-link:hover { color: var(--anime-primary); }
+.anime-world .card:hover { box-shadow: 0 24px 50px rgba(123,47,255,0.3); }
+.anime-world .card-play { background: var(--anime-primary); box-shadow: 0 4px 20px var(--anime-glow); }
+.anime-particle { position: absolute; border-radius: 50%; pointer-events: none; animation: particleFloat linear infinite; opacity: 0; }
+@keyframes particleFloat { 0% { transform: translateY(100%) scale(0); opacity: 0; } 10% { opacity: 0.6; } 90% { opacity: 0.6; } 100% { transform: translateY(-100vh) scale(1.5); opacity: 0; } }
+.anime-bg-text { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-size: 220px; font-weight: 900; color: rgba(123,47,255,0.04); pointer-events: none; white-space: nowrap; line-height: 1; font-family: 'Cairo', sans-serif; }
+.series-world { position: relative; overflow: hidden; padding: 70px 5%; background: linear-gradient(135deg, rgba(0,184,217,0.07) 0%, transparent 50%); }
+.series-world::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 85% 60%, rgba(0,184,217,0.12) 0%, transparent 40%); pointer-events: none; }
+.series-world-deco { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--series-primary), var(--series-secondary), transparent); opacity: 0.7; }
+.series-world .section-title::before { background: linear-gradient(135deg, var(--series-primary), var(--series-secondary)); box-shadow: 0 0 12px var(--series-glow); }
+.series-world .world-tag { background: rgba(0,184,217,0.15); border: 1px solid rgba(0,184,217,0.4); color: var(--series-secondary); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.series-world .section-link:hover { color: var(--series-primary); }
+.series-world .card:hover { box-shadow: 0 24px 50px rgba(0,184,217,0.25); }
+.series-world .card-play { background: var(--series-primary); box-shadow: 0 4px 20px var(--series-glow); }
+.series-bg-text { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-size: 220px; font-weight: 900; color: rgba(0,184,217,0.035); pointer-events: none; white-space: nowrap; line-height: 1; }
+.series-grid-lines { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(0,184,217,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,184,217,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+.movies-world { position: relative; overflow: hidden; padding: 70px 5%; background: linear-gradient(135deg, rgba(255,107,53,0.07) 0%, transparent 50%); }
+.movies-world::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 70%, rgba(255,107,53,0.12) 0%, transparent 40%); pointer-events: none; }
+.movies-world-deco { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, var(--movie-primary), var(--movie-secondary), transparent); opacity: 0.7; }
+.movies-world .section-title::before { background: linear-gradient(135deg, var(--movie-primary), var(--movie-secondary)); box-shadow: 0 0 12px var(--movie-glow); }
+.movies-world .world-tag { background: rgba(255,107,53,0.15); border: 1px solid rgba(255,107,53,0.4); color: var(--movie-secondary); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.movies-world .section-link:hover { color: var(--movie-primary); }
+.movies-world .card:hover { box-shadow: 0 24px 50px rgba(255,107,53,0.3); }
+.movies-world .card-play { background: var(--movie-primary); box-shadow: 0 4px 20px var(--movie-glow); }
+.movie-film-strip { position: absolute; top: 0; bottom: 0; left: 20px; width: 28px; pointer-events: none; display: flex; flex-direction: column; gap: 4px; opacity: 0.06; }
+.film-hole { width: 20px; height: 16px; background: rgba(255,107,53,0.6); border-radius: 3px; flex-shrink: 0; }
+.movies-bg-text { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); font-size: 220px; font-weight: 900; color: rgba(255,107,53,0.04); pointer-events: none; white-space: nowrap; line-height: 1; }
+
+/* ─── ALL GRID ─── */
+.all-section { padding: 50px 5%; }
+.all-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
+.all-grid .card { width: 100%; flex: unset; }
+.no-results { grid-column: 1/-1; text-align: center; padding: 80px 20px; color: var(--text-muted); }
+.no-results i { font-size: 60px; margin-bottom: 20px; display: block; opacity: 0.3; }
+.no-results p { font-size: 18px; }
+
+/* ─── MODAL ─── */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.96); backdrop-filter: blur(24px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal { width: 100%; max-width: 940px; background: var(--surface-elevated); border-radius: 22px; overflow: hidden; border: 1px solid var(--glass-border); transform: scale(0.88) translateY(30px); transition: transform 0.45s var(--ease-dramatic); box-shadow: 0 30px 100px rgba(0,0,0,0.8); max-height: 90vh; display: flex; flex-direction: column; }
+.modal-bg.open .modal { transform: scale(1) translateY(0); }
+.modal-top { position: relative; height: 380px; flex-shrink: 0; overflow: hidden; }
+.modal-top img { width: 100%; height: 100%; object-fit: cover; }
+.modal-top-fade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--surface-elevated) 0%, transparent 60%); }
+.modal-close { position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; z-index: 5; }
+.modal-close:hover { background: var(--accent); border-color: var(--accent); transform: rotate(90deg); }
+.modal-type-indicator { position: absolute; top: 18px; left: 18px; padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+.modal-body { padding: 30px; overflow-y: auto; }
+.modal-body::-webkit-scrollbar { width: 4px; }
+.modal-body::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+.modal-title { font-size: 30px; font-weight: 900; margin-bottom: 14px; }
+.modal-meta { display: flex; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; align-items: center; }
+.modal-meta-item { font-size: 14px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.modal-actions { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+.m-btn { padding: 13px 26px; border-radius: 11px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; font-family: inherit; display: flex; align-items: center; gap: 8px; transition: all 0.3s; }
+.m-btn-play { background: var(--accent); color: #fff; box-shadow: 0 4px 20px var(--accent-glow); }
+.m-btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
+.m-btn-list { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); }
+.m-btn-list:hover { border-color: var(--accent); background: rgba(232,49,92,0.1); }
+.m-btn-share { background: var(--glass); color: #fff; border: 1px solid var(--glass-border); }
+.m-btn-share:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); }
+.modal-desc { font-size: 15px; line-height: 1.85; color: var(--text-secondary); margin-bottom: 22px; }
+.age-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 900; letter-spacing: 0.5px; border: 2px solid; margin-right: 6px; }
+.age-badge.age-all { color: #00E5A0; border-color: #00E5A0; background: rgba(0,229,160,0.1); }
+.age-badge.age-7 { color: #7BD9FF; border-color: #7BD9FF; background: rgba(123,217,255,0.1); }
+.age-badge.age-13 { color: #FFD93D; border-color: #FFD93D; background: rgba(255,217,61,0.1); }
+.age-badge.age-16 { color: #FF9B35; border-color: #FF9B35; background: rgba(255,155,53,0.1); }
+.age-badge.age-18 { color: #FF4545; border-color: #FF4545; background: rgba(255,69,69,0.1); }
+.modal-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+.info-cell { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 14px; }
+.info-cell-label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+.info-cell-label i { color: var(--accent); font-size: 11px; }
+.info-cell-value { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modal-cast-section { margin-bottom: 22px; }
+.modal-cast-title { font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.modal-cast-title i { color: var(--accent); }
+.cast-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.cast-chip { padding: 5px 12px; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-border); font-size: 12px; color: var(--text-secondary); }
+.modal-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.modal-tag { padding: 5px 14px; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-border); font-size: 12px; color: var(--text-muted); }
+.rating-bar-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.rating-stars { display: flex; gap: 3px; }
+.rating-star { font-size: 16px; }
+.rating-star.filled { color: var(--gold); }
+.rating-star.half { color: var(--gold); opacity: 0.5; }
+.rating-star.empty { color: rgba(255,255,255,0.15); }
+.rating-score-big { font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1; }
+.rating-score-sub { font-size: 12px; color: var(--text-muted); }
+
+/* ─── TOAST ─── */
+.toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: rgba(22,22,40,0.98); border: 1px solid var(--glass-border); padding: 14px 28px; border-radius: 50px; font-size: 14px; font-weight: 600; z-index: 5000; opacity: 0; transition: all 0.4s var(--ease-bounce); display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); backdrop-filter: blur(20px); pointer-events: none; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast-icon { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+/* ─── FOOTER ─── */
+footer { padding: 60px 5% 35px; border-top: 1px solid var(--glass-border); background: linear-gradient(0deg, rgba(232,49,92,0.04) 0%, transparent 100%); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 55px; margin-bottom: 45px; }
+.footer-brand-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+.footer-brand-icon { width: 38px; height: 38px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.footer-brand-name { font-size: 24px; font-weight: 900; background: linear-gradient(135deg, #fff 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.footer-desc { font-size: 14px; color: var(--text-muted); line-height: 1.8; max-width: 280px; }
+.footer-col h4 { font-size: 13px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 11px; }
+.footer-col a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.3s; cursor: pointer; background: none; border: none; font-family: inherit; }
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom { padding-top: 28px; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+.footer-copy { font-size: 13px; color: var(--text-muted); }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 15px; transition: all 0.3s; cursor: pointer; }
+.social-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-3px); box-shadow: 0 4px 15px var(--accent-glow); }
+.skeleton { background: linear-gradient(90deg, var(--surface) 25%, rgba(255,255,255,0.04) 50%, var(--surface) 75%); background-size: 200% 100%; animation: skel 1.6s infinite; border-radius: 14px; }
+@keyframes skel { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ═══════════════════════════════════
+   ── PAGE: LOGIN ──
+═══════════════════════════════════ */
+#loginPage { display: none; }
+#loginPage.active { display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 100px 5% 60px; }
+.login-container { width: 100%; max-width: 460px; }
+.login-card { background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 24px; padding: 44px 40px; box-shadow: 0 30px 80px rgba(0,0,0,0.5); backdrop-filter: blur(20px); animation: fadeUp 0.5s var(--ease-dramatic) both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.login-logo { text-align: center; margin-bottom: 32px; }
+.login-logo-icon { width: 64px; height: 64px; background: linear-gradient(135deg, var(--accent), #7B1230); border-radius: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 30px var(--accent-glow); margin-bottom: 14px; }
+.login-logo-name { font-size: 30px; font-weight: 900; background: linear-gradient(135deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.login-title { font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 6px; }
+.login-subtitle { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 32px; }
+.tabs-row { display: flex; background: rgba(255,255,255,0.04); border-radius: 12px; padding: 4px; margin-bottom: 28px; }
+.tab-btn { flex: 1; padding: 10px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; font-family: inherit; color: var(--text-muted); background: transparent; transition: all 0.3s; }
+.tab-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 12px var(--accent-glow); }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+.form-input { width: 100%; padding: 14px 16px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; color: #fff; font-size: 14px; font-family: inherit; transition: all 0.3s; }
+.form-input:focus { outline: none; border-color: var(--accent); background: rgba(232,49,92,0.06); box-shadow: 0 0 0 3px rgba(232,49,92,0.12); }
+.form-input::placeholder { color: var(--text-muted); }
+.input-with-icon { position: relative; }
+.input-with-icon .form-input { padding-left: 44px; }
+.input-with-icon .input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 16px; }
+.form-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.remember-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+.forgot-link { font-size: 13px; color: var(--accent); cursor: pointer; background: none; border: none; font-family: inherit; transition: opacity 0.3s; }
+.forgot-link:hover { opacity: 0.7; }
+.btn-submit { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--accent), #c02047); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.3s; box-shadow: 0 4px 24px var(--accent-glow); margin-bottom: 20px; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 36px var(--accent-glow); }
+.or-divider { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--glass-border); }
+.or-divider span { font-size: 12px; color: var(--text-muted); }
+.social-login-btns { display: flex; gap: 10px; }
+.social-login-btn { flex: 1; padding: 12px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 12px; color: var(--text-secondary); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+.social-login-btn:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════
+   ── PAGE: NOTIFICATIONS ──
+═══════════════════════════════════ */
+#notifPage { display: none; }
+#notifPage.active { display: block; min-height: 100vh; padding: 110px 5% 60px; }
+.page-header { max-width: 800px; margin: 0 auto 36px; }
+.page-header-title { font-size: 30px; font-weight: 900; margin-bottom: 8px; display: flex; align-items: center; gap: 14px; }
+.page-header-sub { color: var(--text-muted); font-size: 15px; }
+.notif-controls { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.notif-ctrl-btn { padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; border: 1px solid var(--glass-border); background: var(--glass); color: var(--text-secondary); transition: all 0.3s; }
+.notif-ctrl-btn:hover, .notif-ctrl-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.notif-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.notif-item { background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 16px; padding: 18px 22px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s; cursor: pointer; }
+.notif-item:hover { border-color: rgba(232,49,92,0.3); background: rgba(22,22,40,0.98); transform: translateX(-4px); }
+.notif-item.unread { border-right: 3px solid var(--accent); }
+.notif-icon-wrap { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.notif-icon-wrap.new { background: rgba(232,49,92,0.15); }
+.notif-icon-wrap.update { background: rgba(0,184,217,0.15); }
+.notif-icon-wrap.promo { background: rgba(255,215,0,0.12); }
+.notif-icon-wrap.system { background: rgba(123,47,255,0.15); }
+.notif-body { flex: 1; }
+.notif-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.notif-msg { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.notif-time { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+.notif-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 6px; }
+.notif-dot.read { background: transparent; }
+.empty-notif { text-align: center; padding: 80px 20px; color: var(--text-muted); }
+.empty-notif i { font-size: 64px; margin-bottom: 20px; display: block; opacity: 0.2; }
+.empty-notif p { font-size: 18px; }
+
+/* ═══════════════════════════════════
+   ── PAGE: WATCHLIST ──
+═══════════════════════════════════ */
+#watchlistPage { display: none; }
+#watchlistPage.active { display: block; min-height: 100vh; padding: 110px 5% 60px; }
+
+/* ═══════════════════════════════════
+   ── PAGE: SEARCH ──
+═══════════════════════════════════ */
+#searchPage { display: none; }
+#searchPage.active { display: block; min-height: 100vh; padding: 110px 5% 60px; }
+.search-hero { max-width: 700px; margin: 0 auto 40px; text-align: center; }
+.search-hero h2 { font-size: 34px; font-weight: 900; margin-bottom: 24px; }
+.search-hero h2 span { background: linear-gradient(135deg, var(--accent), #ff7a9a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.search-big { position: relative; }
+.search-big-icon { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px; pointer-events: none; }
+.search-big-input { width: 100%; padding: 18px 56px 18px 20px; background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 16px; color: #fff; font-size: 17px; font-family: inherit; transition: all 0.3s; }
+.search-big-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(232,49,92,0.15); }
+.search-big-input::placeholder { color: var(--text-muted); }
+.search-filters { display: flex; gap: 10px; margin-top: 16px; justify-content: center; flex-wrap: wrap; }
+.search-results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+
+/* ═══════════════════════════════════
+   ── PAGE: PROFILE ──
+═══════════════════════════════════ */
+#profilePage { display: none; }
+#profilePage.active { display: block; min-height: 100vh; padding: 110px 5% 60px; }
+.profile-header { display: flex; align-items: center; gap: 28px; margin-bottom: 40px; padding: 36px; background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 24px; }
+.profile-avatar-big { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #7B1230); display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 8px 30px var(--accent-glow); flex-shrink: 0; }
+.profile-info h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+.profile-info p { color: var(--text-muted); font-size: 14px; }
+.profile-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(232,49,92,0.15); border: 1px solid rgba(232,49,92,0.3); padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 10px; }
+.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+.profile-stat-card { background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 16px; padding: 20px; text-align: center; transition: all 0.3s; }
+.profile-stat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.profile-stat-num { font-size: 32px; font-weight: 900; background: linear-gradient(135deg, var(--accent), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.profile-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.settings-section { background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+.settings-section-title { padding: 18px 24px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 8px; }
+.settings-section-title i { color: var(--accent); }
+.settings-item { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer; transition: all 0.3s; }
+.settings-item:last-child { border-bottom: none; }
+.settings-item:hover { background: rgba(255,255,255,0.02); }
+.settings-item-left { display: flex; align-items: center; gap: 14px; }
+.settings-item-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(232,49,92,0.1); display: flex; align-items: center; justify-content: center; color: var(--accent); }
+.settings-item-label { font-size: 15px; font-weight: 600; }
+.settings-item-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.toggle-switch { width: 46px; height: 26px; background: rgba(255,255,255,0.1); border-radius: 13px; position: relative; cursor: pointer; transition: background 0.3s; border: none; }
+.toggle-switch.on { background: var(--accent); }
+.toggle-switch::after { content: ''; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.3s; }
+.toggle-switch.on::after { transform: translateX(-20px); }
+.btn-logout { width: 100%; padding: 16px; background: rgba(232,49,92,0.1); border: 1px solid rgba(232,49,92,0.3); color: var(--accent); border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; }
+.btn-logout:hover { background: var(--accent); color: #fff; }
+
+/* ═══════════════════════════════════
+   ── PAGE: SUPPORT ──
+═══════════════════════════════════ */
+#supportPage { display: none; }
+#supportPage.active { display: block; min-height: 100vh; padding: 110px 5% 60px; }
+.support-header { max-width: 700px; margin: 0 auto 40px; text-align: center; }
+.support-header h2 { font-size: 34px; font-weight: 900; margin-bottom: 12px; }
+.support-header p { color: var(--text-muted); font-size: 15px; }
+.faq-list { max-width: 700px; margin: 0 auto 40px; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: border-color 0.3s; }
+.faq-item.open { border-color: rgba(232,49,92,0.3); }
+.faq-q { padding: 20px 24px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.faq-q i { color: var(--accent); transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+.faq-a { padding: 0 24px; max-height: 0; overflow: hidden; transition: all 0.4s var(--ease-smooth); font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+.faq-item.open .faq-a { max-height: 200px; padding: 0 24px 20px; }
+.contact-card { max-width: 700px; margin: 0 auto; background: var(--surface-elevated); border: 1px solid var(--glass-border); border-radius: 20px; padding: 36px; }
+.contact-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 24px; }
+.contact-channels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+.contact-ch { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 14px; padding: 18px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.3s; }
+.contact-ch:hover { border-color: var(--accent); background: rgba(232,49,92,0.06); transform: translateY(-2px); }
+.contact-ch-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+/* ─── BACK BTN ─── */
+.back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-secondary); padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.3s; margin-bottom: 28px; }
+.back-btn:hover { color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+
+/* ─── SKELETON ─── */
+.skeleton { background: linear-gradient(90deg, var(--surface) 25%, rgba(255,255,255,0.04) 50%, var(--surface) 75%); background-size: 200% 100%; animation: skel 1.6s infinite; border-radius: 14px; }
+
+@media(max-width:1024px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } .filter-inner { grid-template-columns: 1fr 1fr; } .filter-btn { grid-column: 1/-1; } }
+@media(max-width:768px) { nav { padding: 16px 4%; } nav.scrolled { padding: 12px 4%; } .nav-links { display: none; } .hero-content { padding: 0 4% 70px; } .hero-title { font-size: 32px; } .section, .anime-world, .series-world, .movies-world, .all-section { padding: 40px 4%; } .stats-row { flex-wrap: wrap; } .stat-item { min-width: 45%; } .card { width: 160px; } .top10-card { width: 140px; } .top10-num { font-size: 85px; } .modal-top { height: 250px; } .modal-body { padding: 22px; } .modal-title { font-size: 24px; } .footer-grid { grid-template-columns: 1fr; gap: 32px; } .filter-inner { grid-template-columns: 1fr; } .anime-bg-text, .series-bg-text, .movies-bg-text { display: none; } .login-card { padding: 32px 24px; } .profile-stats { grid-template-columns: 1fr 1fr; } .contact-channels { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="site-bg"></div>
+<div class="bg-orbs">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+<div class="noise"></div>
+
+<!-- ══════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sb-brand">
+      <div class="sb-brand-icon"><i class="fas fa-film"></i></div>
+      <div class="sb-brand-name">Filmer</div>
+    </div>
+    <button class="sb-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sidebar-body">
+    <div class="sb-section">
+      <div class="sb-section-title"><i class="fas fa-compass"></i> روابط سريعة</div>
+      <ul class="sb-menu">
+        <li><a onclick="goHome()"><i class="fas fa-home"></i> الرئيسية</a></li>
+        <li><a onclick="closeSidebar();navTo('#top10section')"><i class="fas fa-trophy"></i> أفضل 10</a></li>
+        <li><a onclick="closeSidebar();navTo('#allSection')"><i class="fas fa-th"></i> استكشف الكل</a></li>
+        <li><a onclick="showPage('watchlistPage')"><i class="fas fa-bookmark"></i> قائمة مشاهدتي</a></li>
+      </ul>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title"><i class="fas fa-sparkles"></i> عوالم المحتوى</div>
+      <ul class="sb-menu">
+        <li><a class="anime-link" onclick="closeSidebar();navTo('#animeWorld')"><i class="fas fa-dragon"></i> عالم الأنمي</a></li>
+        <li><a class="series-link" onclick="closeSidebar();navTo('#seriesWorld')"><i class="fas fa-tv"></i> عالم المسلسلات</a></li>
+        <li><a class="movie-link" onclick="closeSidebar();navTo('#moviesWorld')"><i class="fas fa-film"></i> عالم الأفلام</a></li>
+      </ul>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title"><i class="fas fa-filter"></i> تصفية سريعة</div>
+      <ul class="sb-menu">
+        <li><a onclick="quickFilter('all')"><i class="fas fa-border-all"></i> كل المحتوى</a></li>
+        <li><a onclick="quickFilter('movie')"><i class="fas fa-clapperboard"></i> الأفلام فقط</a></li>
+        <li><a onclick="quickFilter('series')"><i class="fas fa-play-circle"></i> المسلسلات فقط</a></li>
+        <li><a onclick="quickFilter('anime')"><i class="fas fa-star-of-david"></i> الأنمي فقط</a></li>
+      </ul>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title"><i class="fas fa-cog"></i> الإعدادات</div>
+      <ul class="sb-menu">
+        <li><a onclick="showPage('notifPage')"><i class="fas fa-bell"></i> الإشعارات <span style="background:var(--accent);color:#fff;padding:2px 8px;border-radius:20px;font-size:11px;margin-right:auto;">3</span></a></li>
+        <li><a onclick="showPage('supportPage')"><i class="fas fa-life-ring"></i> الدعم الفني</a></li>
+        <li><a onclick="isLoggedIn ? showPage('profilePage') : showPage('loginPage')"><i class="fas fa-user-cog"></i> الحساب والإعدادات</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sb-user" id="sbUserArea" onclick="handleUserClick()">
+      <div class="sb-avatar" id="sbAvatar"><i class="fas fa-user"></i></div>
+      <div>
+        <div class="sb-user-name" id="sbUserName">زائر</div>
+        <div class="sb-user-sub" id="sbUserSub">سجّل دخولك للمزيد</div>
+      </div>
+      <i class="fas fa-chevron-left" style="color:var(--text-muted);margin-right:auto;"></i>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+<nav id="navbar">
+  <a class="brand" onclick="goHome()">
+    <div class="brand-icon"><i class="fas fa-film"></i></div>
+    <div class="brand-text">Filmer</div>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="goHome()" class="active" id="navHome">الرئيسية</a></li>
+    <li><a onclick="goHome();setTimeout(()=>navTo('#animeWorld'),300)">أنمي</a></li>
+    <li><a onclick="goHome();setTimeout(()=>navTo('#seriesWorld'),300)">مسلسلات</a></li>
+    <li><a onclick="goHome();setTimeout(()=>navTo('#moviesWorld'),300)">أفلام</a></li>
+    <li><a onclick="goHome();setTimeout(()=>navTo('#top10section'),300)">الأعلى</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="showPage('searchPage')" title="بحث">
+      <i class="fas fa-search"></i>
+    </button>
+    <button class="nav-btn" onclick="showPage('notifPage')" title="إشعارات" id="notifNavBtn">
+      <i class="fas fa-bell"></i>
+      <span class="badge" id="notifBadge">3</span>
+    </button>
+    <button class="nav-btn" id="loginNavBtn" onclick="handleLoginNavBtn()" title="تسجيل الدخول">
+      <i class="fas fa-user" id="loginNavIcon"></i>
+    </button>
+    <button class="nav-btn" onclick="openSidebar()" title="القائمة">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════ -->
+<div id="homePage" class="page active">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-image-wrap">
+      <img src="images/Breaking bad.jpg" alt="Hero" id="heroImg">
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><i class="fas fa-fire"></i> الأكثر مشاهدة الآن</div>
+      <h1 class="hero-title" id="heroTitle">بريكينغ باد</h1>
+      <div class="hero-tags" id="heroTags">
+        <span class="hero-rating"><i class="fas fa-star"></i> 9.5</span>
+        <span class="hero-tag">دراما جريمة</span>
+        <span class="hero-tag">2008</span>
+        <span class="hero-tag">مسلسل</span>
+      </div>
+      <p class="hero-desc" id="heroDesc">مسلسل درامي استثنائي يتبع مدرس الكيمياء والتر وايت في رحلة تحوّله المذهلة.</p>
+      <div class="hero-btns">
+        <button class="btn-play" onclick="heroPlay()"><i class="fas fa-play"></i> شاهد الآن</button>
+        <button class="btn-info" onclick="heroInfo()"><i class="fas fa-info-circle"></i> تفاصيل</button>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num" id="sTotal">0</div><div class="stat-label">عنوان متاح</div></div>
+    <div class="stat-item"><div class="stat-num" id="sAvg">0</div><div class="stat-label">متوسط التقييم</div></div>
+    <div class="stat-item"><div class="stat-num" id="sGenres">0</div><div class="stat-label">تصنيف مختلف</div></div>
+    <div class="stat-item"><div class="stat-num">4K</div><div class="stat-label">جودة عرض</div></div>
+  </div>
+
+  <!-- GENRES -->
+  <div class="genres-strip" id="genresStrip">
+    <button class="genre-pill active" onclick="filterGenre('all', this)">الكل</button>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="search-wrap">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="filter-input" id="searchQ" placeholder="ابحث عن فيلم أو مسلسل أو أنمي..." oninput="applyFilters()">
+      </div>
+      <select class="filter-select" id="typeQ" onchange="applyFilters()">
+        <option value="all">كل الأنواع</option>
+        <option value="movie">أفلام</option>
+        <option value="series">مسلسلات</option>
+        <option value="anime">أنمي</option>
+      </select>
+      <select class="filter-select" id="sortQ" onchange="applyFilters()">
+        <option value="rating-desc">الأعلى تقييماً</option>
+        <option value="year-desc">الأحدث</option>
+        <option value="year-asc">الأقدم</option>
+        <option value="name">الاسم أ–ي</option>
+      </select>
+      <button class="filter-btn" onclick="resetFilters()"><i class="fas fa-undo"></i> إعادة تعيين</button>
+    </div>
+  </div>
+
+  <!-- TOP 10 -->
+  <section class="section" id="top10section">
+    <div class="section-hd">
+      <h2 class="section-title default">🏆 أفضل 10 على الإطلاق</h2>
+      <button class="section-link" onclick="navTo('#allSection')">عرض الكل <i class="fas fa-arrow-left"></i></button>
+    </div>
+    <div class="h-row" id="top10Row"></div>
+  </section>
+
+  <!-- ANIME WORLD -->
+  <section class="anime-world" id="animeWorld">
+    <div class="anime-world-deco"></div>
+    <div class="anime-bg-text">ANIME</div>
+    <div id="animeParticles"></div>
+    <div class="section-hd">
+      <h2 class="section-title"><span class="world-emoji">⛩️</span> عالم الأنمي <span class="world-tag">مميز</span></h2>
+      <button class="section-link" onclick="quickFilter('anime')">استكشف الكل <i class="fas fa-arrow-left"></i></button>
+    </div>
+    <div class="h-row" id="animeRow"></div>
+  </section>
+
+  <!-- SERIES WORLD -->
+  <section class="series-world" id="seriesWorld">
+    <div class="series-world-deco"></div>
+    <div class="series-grid-lines"></div>
+    <div class="series-bg-text">SERIES</div>
+    <div class="section-hd">
+      <h2 class="section-title"><span class="world-emoji">📺</span> عالم المسلسلات <span class="world-tag">رائج</span></h2>
+      <button class="section-link" onclick="quickFilter('series')">جميع المسلسلات <i class="fas fa-arrow-left"></i></button>
+    </div>
+    <div class="h-row" id="seriesRow"></div>
+  </section>
+
+  <!-- MOVIES WORLD -->
+  <section class="movies-world" id="moviesWorld">
+    <div class="movies-world-deco"></div>
+    <div class="movie-film-strip" id="filmStrip"></div>
+    <div class="movies-bg-text">CINEMA</div>
+    <div class="section-hd">
+      <h2 class="section-title"><span class="world-emoji">🎬</span> عالم الأفلام <span class="world-tag">كلاسيك</span></h2>
+      <button class="section-link" onclick="quickFilter('movie')">جميع الأفلام <i class="fas fa-arrow-left"></i></button>
+    </div>
+    <div class="h-row" id="moviesRow"></div>
+  </section>
+
+  <!-- ALL CONTENT -->
+  <section class="all-section" id="allSection">
+    <div class="section-hd">
+      <h2 class="section-title default">🌐 استكشف الكل</h2>
+      <span id="resultCount" style="font-size:13px;color:var(--text-muted);"></span>
+    </div>
+    <div class="all-grid" id="allGrid">
+      <div class="skeleton" style="height:300px;"></div><div class="skeleton" style="height:300px;"></div>
+      <div class="skeleton" style="height:300px;"></div><div class="skeleton" style="height:300px;"></div>
+      <div class="skeleton" style="height:300px;"></div><div class="skeleton" style="height:300px;"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-wrap">
+          <div class="footer-brand-icon"><i class="fas fa-film"></i></div>
+          <div class="footer-brand-name">Filmer</div>
+        </div>
+        <p class="footer-desc">منصتك المفضلة لمشاهدة الأفلام والمسلسلات والأنمي بجودة عالية.</p>
+      </div>
+      <div class="footer-col">
+        <h4>تصفح</h4>
+        <ul>
+          <li><a onclick="goHome()">الرئيسية</a></li>
+          <li><a onclick="goHome();setTimeout(()=>navTo('#animeWorld'),300)">أنمي</a></li>
+          <li><a onclick="goHome();setTimeout(()=>navTo('#seriesWorld'),300)">مسلسلات</a></li>
+          <li><a onclick="goHome();setTimeout(()=>navTo('#moviesWorld'),300)">أفلام</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>المساعدة</h4>
+        <ul>
+          <li><a onclick="showPage('supportPage')">الدعم الفني</a></li>
+          <li><a onclick="showPage('supportPage')">الأسئلة الشائعة</a></li>
+          <li><a onclick="showPage('supportPage')">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>حسابي</h4>
+        <ul>
+          <li><a onclick="handleLoginNavBtn()">تسجيل الدخول</a></li>
+          <li><a onclick="showPage('watchlistPage')">قائمة المشاهدة</a></li>
+          <li><a onclick="showPage('notifPage')">الإشعارات</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Filmer. جميع الحقوق محفوظة. صُنع بـ ❤️</p>
+      <div class="footer-socials">
+        <a class="social-btn" onclick="showToast('🔵 صفحة فيسبوك قادمة قريباً')"><i class="fab fa-facebook-f"></i></a>
+        <a class="social-btn" onclick="showToast('🐦 صفحة تويتر قادمة قريباً')"><i class="fab fa-twitter"></i></a>
+        <a class="social-btn" onclick="showToast('📸 صفحة إنستغرام قادمة قريباً')"><i class="fab fa-instagram"></i></a>
+        <a class="social-btn" onclick="showToast('📺 قناة يوتيوب قادمة قريباً')"><i class="fab fa-youtube"></i></a>
+        <a class="social-btn" onclick="showToast('💬 سيرفر ديسكورد قادم قريباً')"><i class="fab fa-discord"></i></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: LOGIN
+══════════════════════════════════════ -->
+<div id="loginPage" class="page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon"><i class="fas fa-film"></i></div>
+        <div class="login-logo-name">Filmer</div>
+      </div>
+      <h2 class="login-title" id="authTitle">مرحباً بك مجدداً 👋</h2>
+      <p class="login-subtitle" id="authSubtitle">سجّل دخولك للوصول لمحتواك المفضل</p>
+
+      <div class="tabs-row">
+        <button class="tab-btn active" id="loginTabBtn" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button class="tab-btn" id="registerTabBtn" onclick="switchAuthTab('register')">إنشاء حساب</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" class="form-input" id="loginEmail" placeholder="example@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" class="form-input" id="loginPass" placeholder="••••••••" style="padding-left:44px;">
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMe" style="accent-color:var(--accent);">
+            <span>تذكرني</span>
+          </label>
+          <button class="forgot-link" onclick="showToast('سيتم إرسال رابط استعادة كلمة المرور')">نسيت كلمة المرور؟</button>
+        </div>
+        <button class="btn-submit" onclick="doLogin()">تسجيل الدخول</button>
+        <div class="or-divider"><span>أو</span></div>
+        <div class="social-login-btns">
+          <button class="social-login-btn" onclick="socialLogin('Google')" title="Google"><i class="fab fa-google" style="color:#EA4335;font-size:18px;"></i></button>
+          <button class="social-login-btn" onclick="socialLogin('Facebook')" title="Facebook"><i class="fab fa-facebook-f" style="color:#1877F2;font-size:18px;"></i></button>
+          <button class="social-login-btn" onclick="socialLogin('Twitter')" title="Twitter"><i class="fab fa-twitter" style="color:#1DA1F2;font-size:18px;"></i></button>
+          <button class="social-login-btn" onclick="socialLogin('Apple')" title="Apple"><i class="fab fa-apple" style="color:#fff;font-size:18px;"></i></button>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل</label>
+          <div class="input-with-icon">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" class="form-input" id="regName" placeholder="اسمك الكامل">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" class="form-input" id="regEmail" placeholder="example@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" class="form-input" id="regPass" placeholder="8 أحرف على الأقل">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">تأكيد كلمة المرور</label>
+          <div class="input-with-icon">
+            <i class="fas fa-shield-alt input-icon"></i>
+            <input type="password" class="form-input" id="regPass2" placeholder="أعد كتابة كلمة المرور">
+          </div>
+        </div>
+        <button class="btn-submit" onclick="doRegister()">إنشاء الحساب</button>
+        <div class="or-divider"><span>أو</span></div>
+        <div class="social-login-btns">
+          <button class="social-login-btn" onclick="socialLogin('Google')" title="Google"><i class="fab fa-google" style="color:#EA4335;font-size:18px;"></i></button>
+          <button class="social-login-btn" onclick="socialLogin('Facebook')" title="Facebook"><i class="fab fa-facebook-f" style="color:#1877F2;font-size:18px;"></i></button>
+          <button class="social-login-btn" onclick="socialLogin('Apple')" title="Apple"><i class="fab fa-apple" style="color:#fff;font-size:18px;"></i></button>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:24px;">
+        <button onclick="goHome()" style="background:none;border:none;color:var(--text-muted);font-size:13px;cursor:pointer;font-family:inherit;">
+          <i class="fas fa-arrow-right"></i> العودة للرئيسية
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: NOTIFICATIONS
+══════════════════════════════════════ -->
+<div id="notifPage" class="page">
+  <div style="max-width:800px;margin:0 auto;">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-right"></i> رجوع</button>
+    <div class="page-header">
+      <h2 class="page-header-title"><i class="fas fa-bell" style="color:var(--accent);"></i> الإشعارات <span style="background:var(--accent);color:#fff;padding:3px 12px;border-radius:20px;font-size:14px;font-weight:700;">3</span></h2>
+      <p class="page-header-sub">تابع كل ما يخص حسابك ومحتواك المفضل</p>
+    </div>
+    <div class="notif-controls">
+      <button class="notif-ctrl-btn active" onclick="filterNotifs('all', this)">الكل</button>
+      <button class="notif-ctrl-btn" onclick="filterNotifs('unread', this)">غير مقروء (3)</button>
+      <button class="notif-ctrl-btn" onclick="markAllRead()">تعليم الكل مقروء</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: WATCHLIST
+══════════════════════════════════════ -->
+<div id="watchlistPage" class="page">
+  <div style="padding:110px 5% 60px;">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-right"></i> رجوع</button>
+    <div class="section-hd">
+      <h2 class="section-title default">🎯 قائمة مشاهدتي</h2>
+      <span id="wlCount" style="font-size:13px;color:var(--text-muted);"></span>
+    </div>
+    <div class="all-grid" id="watchlistGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: SEARCH
+══════════════════════════════════════ -->
+<div id="searchPage" class="page">
+  <div>
+    <div style="padding:110px 5% 20px 5%;">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-right"></i> رجوع</button>
+    </div>
+    <div class="search-hero">
+      <h2>ابحث عن <span>المحتوى المفضل</span></h2>
+      <div class="search-big">
+        <i class="fas fa-search search-big-icon"></i>
+        <input type="text" class="search-big-input" id="searchBigQ" placeholder="اكتب اسم فيلم أو مسلسل أو أنمي..." oninput="doPageSearch()" autofocus>
+      </div>
+      <div class="search-filters">
+        <button class="genre-pill active" onclick="setSearchType('all',this)">الكل</button>
+        <button class="genre-pill" onclick="setSearchType('movie',this)">أفلام</button>
+        <button class="genre-pill" onclick="setSearchType('series',this)">مسلسلات</button>
+        <button class="genre-pill" onclick="setSearchType('anime',this)">أنمي</button>
+      </div>
+    </div>
+    <div style="padding:0 5% 60px;">
+      <div id="searchResultsLabel" style="font-size:14px;color:var(--text-muted);margin-bottom:20px;text-align:center;"></div>
+      <div class="search-results-grid" id="searchResultsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: PROFILE
+══════════════════════════════════════ -->
+<div id="profilePage" class="page">
+  <div style="padding:110px 5% 60px;max-width:700px;margin:0 auto;">
+    <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-right"></i> رجوع</button>
+    <div class="profile-header">
+      <div class="profile-avatar-big"><i class="fas fa-user"></i></div>
+      <div class="profile-info">
+        <h2 id="profileName">المستخدم</h2>
+        <p id="profileEmail">user@email.com</p>
+        <div class="profile-badge"><i class="fas fa-crown"></i> عضو مجاني</div>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat-card"><div class="profile-stat-num" id="psWatched">0</div><div class="profile-stat-label">تمت مشاهدته</div></div>
+      <div class="profile-stat-card"><div class="profile-stat-num" id="psWl">0</div><div class="profile-stat-label">في القائمة</div></div>
+      <div class="profile-stat-card"><div class="profile-stat-num">4.2</div><div class="profile-stat-label">متوسط تقييماتي</div></div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title"><i class="fas fa-bell"></i> الإشعارات</div>
+      <div class="settings-item" onclick="toggleSetting('notifNew', this)">
+        <div class="settings-item-left">
+          <div class="settings-item-icon"><i class="fas fa-film"></i></div>
+          <div><div class="settings-item-label">إشعارات المحتوى الجديد</div><div class="settings-item-sub">عند إضافة أفلام ومسلسلات جديدة</div></div>
+        </div>
+        <button class="toggle-switch on" id="notifNew"></button>
+      </div>
+      <div class="settings-item" onclick="toggleSetting('notifPromo', this)">
+        <div class="settings-item-left">
+          <div class="settings-item-icon"><i class="fas fa-tag"></i></div>
+          <div><div class="settings-item-label">العروض والتخفيضات</div><div class="settings-item-sub">إشعارات الباقات والعروض الخاصة</div></div>
+        </div>
+        <button class="toggle-switch" id="notifPromo"></button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title"><i class="fas fa-paint-brush"></i> التخصيص</div>
+      <div class="settings-item" onclick="toggleSetting('autoplay', this)">
+        <div class="settings-item-left">
+          <div class="settings-item-icon"><i class="fas fa-play"></i></div>
+          <div><div class="settings-item-label">التشغيل التلقائي</div><div class="settings-item-sub">تشغيل الحلقة التالية تلقائياً</div></div>
+        </div>
+        <button class="toggle-switch on" id="autoplay"></button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title"><i class="fas fa-shield-alt"></i> الأمان</div>
+      <div class="settings-item" onclick="showToast('تم إرسال رابط تغيير كلمة المرور على بريدك')">
+        <div class="settings-item-left">
+          <div class="settings-item-icon"><i class="fas fa-lock"></i></div>
+          <div><div class="settings-item-label">تغيير كلمة المرور</div></div>
+        </div>
+        <i class="fas fa-chevron-left" style="color:var(--text-muted);"></i>
+      </div>
+      <div class="settings-item" onclick="showToast('تحقق التوثيق الثنائي مفعّل')">
+        <div class="settings-item-left">
+          <div class="settings-item-icon"><i class="fas fa-mobile-alt"></i></div>
+          <div><div class="settings-item-label">التوثيق الثنائي</div><div class="settings-item-sub">حماية إضافية لحسابك</div></div>
+        </div>
+        <button class="toggle-switch" id="twoFA"></button>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: SUPPORT
+══════════════════════════════════════ -->
+<div id="supportPage" class="page">
+  <div>
+    <div style="padding:110px 5% 20px 5%;max-width:700px;margin:0 auto;">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-right"></i> رجوع</button>
+    </div>
+    <div class="support-header">
+      <h2>مركز <span style="background:linear-gradient(135deg,var(--accent),#ff7a9a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">المساعدة</span> والدعم</h2>
+      <p>نحن هنا لمساعدتك في أي وقت. تصفح الأسئلة الشائعة أو تواصل مع فريقنا.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+    <div class="contact-card" style="max-width:700px;margin:0 auto 60px;">
+      <h3>تواصل معنا مباشرة</h3>
+      <div class="contact-channels">
+        <div class="contact-ch" onclick="showToast('📧 تم فتح البريد الإلكتروني: support@filmer.tv')">
+          <div class="contact-ch-icon" style="background:rgba(232,49,92,0.15);color:var(--accent);"><i class="fas fa-envelope"></i></div>
+          <div><div style="font-weight:700;font-size:14px;">البريد الإلكتروني</div><div style="font-size:12px;color:var(--text-muted);">support@filmer.tv</div></div>
+        </div>
+        <div class="contact-ch" onclick="showToast('💬 جاري تحميل المحادثة المباشرة...')">
+          <div class="contact-ch-icon" style="background:rgba(0,184,217,0.15);color:var(--series-primary);"><i class="fas fa-comment-dots"></i></div>
+          <div><div style="font-weight:700;font-size:14px;">محادثة مباشرة</div><div style="font-size:12px;color:var(--text-muted);">متاح 24/7</div></div>
+        </div>
+        <div class="contact-ch" onclick="showToast('📱 رقم الدعم: +966-800-FILMER')">
+          <div class="contact-ch-icon" style="background:rgba(0,229,160,0.12);color:#00E5A0;"><i class="fas fa-phone"></i></div>
+          <div><div style="font-weight:700;font-size:14px;">هاتف الدعم</div><div style="font-size:12px;color:var(--text-muted);">+966-800-FILMER</div></div>
+        </div>
+        <div class="contact-ch" onclick="showToast('💬 تم فتح سيرفر ديسكورد')">
+          <div class="contact-ch-icon" style="background:rgba(88,101,242,0.15);color:#5865F2;"><i class="fab fa-discord"></i></div>
+          <div><div style="font-weight:700;font-size:14px;">ديسكورد</div><div style="font-size:12px;color:var(--text-muted);">discord.gg/filmer</div></div>
+        </div>
+      </div>
+      <div style="background:rgba(255,215,0,0.06);border:1px solid rgba(255,215,0,0.2);border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;">
+        <i class="fas fa-clock" style="color:var(--gold);font-size:24px;"></i>
+        <div><div style="font-weight:700;font-size:14px;">ساعات الدعم</div><div style="font-size:13px;color:var(--text-muted);">السبت – الخميس: 9 صباحاً – 11 مساءً | الجمعة: 2 ظهراً – 10 مساءً</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MODAL
+══════════════════════════════════════ -->
+<div class="modal-bg" id="modalBg" onclick="bgCloseModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <img src="" alt="" id="modalImg">
+      <div class="modal-top-fade"></div>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <span class="modal-type-indicator" id="modalTypeBadge"></span>
+    </div>
+    <div class="modal-body">
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap;">
+        <div class="rating-bar-wrap" style="margin-bottom:0;">
+          <div><div class="rating-score-big" id="modalRatingBig">0.0</div><div class="rating-score-sub">من 10</div></div>
+          <div><div class="rating-stars" id="modalStars"></div><div style="font-size:11px;color:var(--text-muted);margin-top:3px;">تقييم المستخدمين</div></div>
+        </div>
+        <span class="age-badge" id="modalAgeBadge"></span>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-info-grid" id="modalInfoGrid"></div>
+      <div class="modal-actions">
+        <button class="m-btn m-btn-play" onclick="playCurrent()"><i class="fas fa-play"></i> تشغيل</button>
+        <button class="m-btn m-btn-list" id="wlBtn" onclick="toggleWatchlist()"><i class="fas fa-plus"></i> قائمتي</button>
+        <button class="m-btn m-btn-share" onclick="shareItem()"><i class="fas fa-share-alt"></i> مشاركة</button>
+      </div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-cast-section" id="modalCastSection">
+        <div class="modal-cast-title"><i class="fas fa-users"></i> طاقم العمل</div>
+        <div class="cast-list" id="modalCastList"></div>
+      </div>
+      <div class="modal-tags" id="modalTags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon"><i class="fas fa-check"></i></div>
+  <span id="toastMsg">تمت العملية</span>
+</div>
+
+<script>
+/* ──────────────────────────────────
+   DATA
+────────────────────────────────── */
+const DATA = [
+  { id:"breaking-bad", title:"Breaking Bad", titleAr:"بريكينغ باد", year:2008, genre:"drama", genreAr:"دراما جريمة", rating:9.5, image:"images/Breaking bad.jpg", type:"series", ageRating:"18+", duration:"45 دقيقة / حلقة", seasons:5, episodes:62, director:"فينس غيليغان", cast:"براين كرانستون، آرون بول، آنا غان", country:"الولايات المتحدة", language:"إنجليزي", desc:"مسلسل درامي استثنائي يتبع مدرس الكيمياء والتر وايت في رحلة تحوّله المذهلة من إنسان بسيط إلى إمبراطور مخدرات." },
+  { id:"dark-knight", title:"The Dark Knight", titleAr:"فارس الظلام", year:2008, genre:"action", genreAr:"أكشن بطل خارق", rating:9.0, image:"images/Bm.jpg", type:"movie", ageRating:"13+", duration:"152 دقيقة", director:"كريستوفر نولان", cast:"كريستيان بيل، هيث ليدجر، آرون إيكهارت", country:"الولايات المتحدة", language:"إنجليزي", desc:"فيلم أكشن ملحمي عن باتمان ومواجهته الأسطورية مع الجوكر في قلب مدينة غوثام." },
+  { id:"inception", title:"Inception", titleAr:"البداية", year:2010, genre:"sci-fi", genreAr:"خيال علمي", rating:8.8, image:"images/Bmind.jpg", type:"movie", ageRating:"13+", duration:"148 دقيقة", director:"كريستوفر نولان", cast:"ليوناردو دي كابريو، جوزيف غوردون-ليفيت، إيلين بيج", country:"الولايات المتحدة", language:"إنجليزي", desc:"رحلة استثنائية عبر طبقات الأحلام البشرية في بحث عن الحقيقة والهوية." },
+  { id:"stranger-things", title:"Stranger Things", titleAr:"أشياء غريبة", year:2016, genre:"sci-fi", genreAr:"خيال علمي رعب", rating:8.7, image:"images/Dn.jpg", type:"series", ageRating:"16+", duration:"50 دقيقة / حلقة", seasons:4, episodes:34, director:"الأخوان دوفر", cast:"مليا بوبي براون، فين وولفهارد، وينونا رايدر", country:"الولايات المتحدة", language:"إنجليزي", desc:"مغامرات مجموعة أطفال في مدينة هوكينز الصغيرة مع ظواهر خارقة من أبعاد موازية." },
+  { id:"godfather", title:"The Godfather", titleAr:"العراب", year:1972, genre:"drama", genreAr:"دراما جريمة", rating:9.2, image:"images/Departed.jpg", type:"movie", ageRating:"16+", duration:"175 دقيقة", director:"فرانسيس فورد كوبولا", cast:"مارلون براندو، آل باتشينو، جيمس كان", country:"الولايات المتحدة", language:"إنجليزي", desc:"ملحمة جريمة أيقونية تحكي قصة صعود وسقوط عائلة كورليوني المافيوية." },
+  { id:"got", title:"Game of Thrones", titleAr:"صراع العروش", year:2011, genre:"fantasy", genreAr:"فانتازيا ملحمية", rating:9.2, image:"images/Game of thrones.jpg", type:"series", ageRating:"18+", duration:"60 دقيقة / حلقة", seasons:8, episodes:73, director:"ديفيد بينيوف وD.B. وايس", cast:"إيميليا كلارك، كيت هارينغتون، بيتر دينكليدج", country:"الولايات المتحدة", language:"إنجليزي", desc:"صراع ملحمي على العرش الحديدي في قارات ويستروس المليئة بالمؤامرات والدم." },
+  { id:"shawshank", title:"The Shawshank Redemption", titleAr:"الخلاص من شاوشانك", year:1994, genre:"drama", genreAr:"دراما", rating:9.3, image:"images/Furrest.jpg", type:"movie", ageRating:"16+", duration:"142 دقيقة", director:"فرانك داورابونت", cast:"تيم روبينز، مورغان فريمان", country:"الولايات المتحدة", language:"إنجليزي", desc:"قصة خالدة عن الأمل والصداقة والحرية داخل جدران سجن شاوشانك القاسية." },
+  { id:"sherlock", title:"Sherlock", titleAr:"شيرلوك", year:2010, genre:"mystery", genreAr:"غموض وتشويق", rating:9.1, image:"images/Sherlock.jpg", type:"series", ageRating:"13+", duration:"90 دقيقة / حلقة", seasons:4, episodes:13, director:"ستيفن موفات", cast:"بينيديكت كامبيرباتش، مارتن فريمان", country:"المملكة المتحدة", language:"إنجليزي", desc:"شيرلوك هولمز الأسطوري يعود بشخصية معاصرة مثيرة في لندن القرن الحادي والعشرين." },
+  { id:"avengers", title:"The Avengers", titleAr:"المنتقمون", year:2012, genre:"action", genreAr:"أكشن", rating:8.0, image:"images/Avengers.jpg", type:"movie", ageRating:"13+", duration:"143 دقيقة", director:"جوس ويدون", cast:"روبرت داوني جونيور، كريس إيفانز، ناتالي بورتمان", country:"الولايات المتحدة", language:"إنجليزي", desc:"فريق من أقوى أبطال الكون يتحدون لصد غزو فضائي يهدد كوكب الأرض." },
+  { id:"avengers2", title:"Age of Ultron", titleAr:"عصر ألترون", year:2015, genre:"action", genreAr:"أكشن", rating:7.3, image:"images/Avengers2.jpg", type:"movie", ageRating:"13+", duration:"141 دقيقة", director:"جوس ويدون", cast:"روبرت داوني جونيور، كريس هيمسورث، مارك رافالو", country:"الولايات المتحدة", language:"إنجليزي", desc:"المنتقمون يواجهون تحدياً جديداً من ذكاء اصطناعي شرير أوجدوه بأيديهم." },
+  { id:"dune", title:"Dune", titleAr:"ديون", year:2021, genre:"sci-fi", genreAr:"خيال علمي ملحمي", rating:8.0, image:"images/Dune.jpg", type:"movie", ageRating:"13+", duration:"155 دقيقة", director:"دوني فيلنيف", cast:"تيموثي شالاميه، زيندايا، أوسكار إيزاك", country:"الولايات المتحدة", language:"إنجليزي", desc:"ملحمة خيال علمي بصرية مذهلة على كوكب أراكيس الصحراوي ومصير الكون." },
+  { id:"fight-club", title:"Fight Club", titleAr:"نادي القتال", year:1999, genre:"drama", genreAr:"دراما نفسية", rating:8.8, image:"images/Fightclup.jpg", type:"movie", ageRating:"18+", duration:"139 دقيقة", director:"ديفيد فينشر", cast:"براد بيت، إدوارد نورتون، هيلينا بونام كارتر", country:"الولايات المتحدة", language:"إنجليزي", desc:"رجل في أزمة وجودية يؤسس نادياً سرياً للقتال يتحول إلى شيء أكبر بكثير." },
+  { id:"friends", title:"Friends", titleAr:"فريندز", year:1994, genre:"comedy", genreAr:"كوميديا", rating:8.9, image:"images/Friends.jpg", type:"series", ageRating:"13+", duration:"22 دقيقة / حلقة", seasons:10, episodes:236, director:"مارتا كوفمان وديفيد كرين", cast:"جينيفر أنيستون، كورتني كوكس، ليزا كودرو، ماثيو بيري", country:"الولايات المتحدة", language:"إنجليزي", desc:"حياة ستة أصدقاء في مدينة نيويورك في مغامرات يومية مضحكة ومؤثرة." },
+  { id:"arrow", title:"Arrow", titleAr:"آرو", year:2012, genre:"action", genreAr:"أكشن بطولي", rating:7.5, image:"images/Arrow.jpg", type:"series", ageRating:"16+", duration:"42 دقيقة / حلقة", seasons:8, episodes:170, director:"مارك غوغنهايم", cast:"ستيفن أميل، إميلي بيت ريكارد، ديفيد رامسي", country:"الولايات المتحدة", language:"إنجليزي", desc:"وريث ثري ينجو من جزيرة مهجورة ليتحول إلى محارب الظلام الأخضر." },
+  { id:"flash", title:"The Flash", titleAr:"الفلاش", year:2014, genre:"sci-fi", genreAr:"خيال علمي بطولي", rating:7.6, image:"images/Flash.jpg", type:"series", ageRating:"13+", duration:"43 دقيقة / حلقة", seasons:9, episodes:184, director:"غريغ بيرلانتي", cast:"غرانت غاستين، كاندايس باتون، كارلوس فالديس", country:"الولايات المتحدة", language:"إنجليزي", desc:"محقق شاب يكتسب قوى السرعة الفائقة ويصبح أسرع إنسان على وجه الأرض." },
+  { id:"daredevil", title:"Daredevil", titleAr:"ديرديفيل", year:2015, genre:"action", genreAr:"أكشن جريمة", rating:8.6, image:"images/Daredevil.jpg", type:"series", ageRating:"18+", duration:"55 دقيقة / حلقة", seasons:3, episodes:39, director:"ستيفن ديكنايت", cast:"تشارلي كوكس، فينسنت دونوفريو، ديبوراه آن وول", country:"الولايات المتحدة", language:"إنجليزي", desc:"محامٍ أعمى يحمل حواساً استثنائية يحارب الجريمة في أزقة نيويورك." },
+  { id:"django", title:"Django Unchained", titleAr:"جانغو", year:2012, genre:"western", genreAr:"وسترن", rating:8.4, image:"images/Django.jpg", type:"movie", ageRating:"18+", duration:"165 دقيقة", director:"كوينتين تارانتينو", cast:"جيمي فوكس، كريستوف والتز، ليوناردو دي كابريو", country:"الولايات المتحدة", language:"إنجليزي", desc:"رحلة انتقام لا تُنسى لعبد أسود محرر في قلب الجنوب الأمريكي." },
+  { id:"dexter", title:"Dexter", titleAr:"دكستر", year:2006, genre:"crime", genreAr:"جريمة إثارة", rating:8.7, image:"images/Dexter.jpg", type:"series", ageRating:"18+", duration:"55 دقيقة / حلقة", seasons:8, episodes:96, director:"جيمس مكنماهان", cast:"مايكل سي هول، جنيفر كاربانتر", country:"الولايات المتحدة", language:"إنجليزي", desc:"محلل دماء بالنهار وقاتل تسكن روحه الشيطان بالليل." },
+  { id:"dark", title:"Dark", titleAr:"دارك", year:2017, genre:"sci-fi", genreAr:"خيال علمي غموض", rating:8.7, image:"images/Dark.jpg", type:"series", ageRating:"16+", duration:"60 دقيقة / حلقة", seasons:3, episodes:26, director:"باران بو أودار", cast:"لويس هوفمان، ليزا فيكاري، داريا سيدور", country:"ألمانيا", language:"ألماني", desc:"أسرار مرعبة وسفر عبر الزمن في بلدة ألمانية صغيرة تغوص في الظلام." },
+  { id:"death-note", title:"Death Note", titleAr:"ديث نوت", year:2006, genre:"anime", genreAr:"أنمي نفسي", rating:9.0, image:"images/Death.jpg", type:"anime", ageRating:"16+", duration:"23 دقيقة / حلقة", seasons:1, episodes:37, director:"تيتسورو أرياكي", cast:"مامورو ميانو (يأو)، كابيرا ماكانيما (إل)", country:"اليابان", language:"ياباني", desc:"طالب عبقري يعثر على دفتر يمنحه قوة الآلهة فيبدأ مشروع تطهير العالم." },
+  { id:"aot", title:"Attack on Titan", titleAr:"هجوم العمالقة", year:2013, genre:"anime", genreAr:"أنمي أكشن", rating:9.1, image:"images/Attack.jpg", type:"anime", ageRating:"18+", duration:"24 دقيقة / حلقة", seasons:4, episodes:87, director:"تيتسورو أرياكي", cast:"يوكي كاجي، ماريا ماتسوموتو، يوي إيشيكاوا", country:"اليابان", language:"ياباني", desc:"البشرية تقبع وراء الجدران خوفاً من عمالقة بشرية مدمرة في ملحمة بقاء مذهلة." },
+  { id:"avatar", title:"Avatar: The Last Airbender", titleAr:"أفاتار", year:2005, genre:"anime", genreAr:"أنمي مغامرات", rating:9.3, image:"images/Avatar.jpg", type:"anime", ageRating:"7+", duration:"23 دقيقة / حلقة", seasons:3, episodes:61, director:"مايكل دانتي ديمارتينو", cast:"زاك تايلور، مي وايتمان، جاك دي سينا", country:"الولايات المتحدة", language:"إنجليزي", desc:"الفتى أنغ مختار الآلهة يتعلم التحكم بالعناصر الأربعة لإنقاذ عالم منهك." },
+  { id:"chernobyl", title:"Chernobyl", titleAr:"تشيرنوبيل", year:2019, genre:"drama", genreAr:"دراما تاريخية", rating:9.4, image:"images/Chernobyl.jpg", type:"series", ageRating:"18+", duration:"70 دقيقة / حلقة", seasons:1, episodes:5, director:"يوهان رينك", cast:"جاريد هاريس، ستيلان سكارسغارد، إيميلي واتسون", country:"المملكة المتحدة", language:"إنجليزي", desc:"رواية مثيرة وموثقة لكارثة المفاعل النووي الأضخم في تاريخ البشرية." },
+  { id:"barbie", title:"Barbie", titleAr:"باربي", year:2023, genre:"comedy", genreAr:"كوميديا", rating:7.0, image:"images/Barbie.jpg", type:"movie", ageRating:"13+", duration:"114 دقيقة", director:"غريتا غيرويغ", cast:"مارغوت روبي، رايان غوسلينغ، أمريكا فيريرا", country:"الولايات المتحدة", language:"إنجليزي", desc:"باربي تغادر عالمها المثالي لاكتشاف العالم الحقيقي بكل تعقيداته." },
+  { id:"bbt", title:"The Big Bang Theory", titleAr:"نظرية الانفجار العظيم", year:2007, genre:"comedy", genreAr:"كوميديا", rating:8.1, image:"images/Bbt.jpg", type:"series", ageRating:"13+", duration:"22 دقيقة / حلقة", seasons:12, episodes:279, director:"تشاك لوري", cast:"جيم بارسونز، جوني غالييكي، كايلي كوكو", country:"الولايات المتحدة", language:"إنجليزي", desc:"عباقرة الفيزياء وحياتهم اليومية الكوميدية مع جارتهم البسيطة بيني." },
+  { id:"black-panther", title:"Black Panther", titleAr:"الفهد الأسود", year:2018, genre:"action", genreAr:"أكشن أبطال", rating:7.3, image:"images/Black banther.jpg", type:"movie", ageRating:"13+", duration:"134 دقيقة", director:"رايان كوغلر", cast:"تشادويك بوسمان، مايكل ب. جوردان، لوبيتا نيونغو", country:"الولايات المتحدة", language:"إنجليزي", desc:"ملك واكاندا يحمي مملكته وسره الأعظم من تهديدات خارجية وداخلية." },
+  { id:"24", title:"24", titleAr:"24", year:2001, genre:"action", genreAr:"إثارة أكشن", rating:8.4, image:"images/24.jpg", type:"series", ageRating:"16+", duration:"43 دقيقة / حلقة", seasons:9, episodes:204, director:"جويل سورنو", cast:"كيفر ساذرلاند، ماري لين رايسكوب، كيم باور", country:"الولايات المتحدة", language:"إنجليزي", desc:"جاك باور يخوض أشد 24 ساعة توتراً في تاريخ مكافحة الإرهاب الأمريكي." },
+  { id:"seven", title:"Se7en", titleAr:"الخطايا السبع", year:1995, genre:"thriller", genreAr:"إثارة جريمة", rating:8.6, image:"images/7.jpg", type:"movie", ageRating:"18+", duration:"127 دقيقة", director:"ديفيد فينشر", cast:"براد بيت، مورغان فريمان، كيفن سبيسي", country:"الولايات المتحدة", language:"إنجليزي", desc:"محققان يطاردان قاتلاً فريداً يستعمل الخطايا السبع المميتة وصفة لجرائمه." },
+  { id:"dr-strange", title:"Doctor Strange", titleAr:"دكتور سترينج", year:2016, genre:"action", genreAr:"أكشن خيال علمي", rating:7.5, image:"images/Dr.streange.jpg", type:"movie", ageRating:"13+", duration:"115 دقيقة", director:"سكوت ديريكسون", cast:"بينيديكت كامبيرباتش، تيلدا سوينتون", country:"الولايات المتحدة", language:"إنجليزي", desc:"جراح عبقري يُقدر على حماية الأبعاد المتعددة من التهديدات الكونية." },
+  { id:"comic8", title:"Comic 8", titleAr:"كوميك 8", year:2014, genre:"comedy", genreAr:"كوميديا", rating:6.5, image:"images/Cmic.jpg", type:"movie", ageRating:"13+", duration:"105 دقيقة", director:"ستارفانو رياني", cast:"سيرتا عبد الله، راضيان راثوروا", country:"إندونيسيا", language:"إندونيسي", desc:"ثمانية كوميديين يخططون لسرقة بنك في مغامرة مضحكة لا تُتوقع." }
+];
+
+/* ──────────────────────────────────
+   STATE
+────────────────────────────────── */
+let watchlist = JSON.parse(localStorage.getItem('filmer_wl') || '[]');
+let currentItem = null;
+let activeGenre = 'all';
+let prevPage = 'homePage';
+let isLoggedIn = false;
+let currentUser = null;
+let searchTypeFilter = 'all';
+
+const NOTIFICATIONS = [
+  { id:1, type:'new', icon:'🎬', iconClass:'new', title:'محتوى جديد!', msg:'تمت إضافة مسلسل Daredevil Born Again إلى منصتنا. شاهده الآن!', time:'منذ 5 دقائق', read:false },
+  { id:2, type:'update', icon:'🔔', iconClass:'update', title:'تحديث منصتك', msg:'أضفنا ميزة جديدة: الآن يمكنك مشاركة قائمة مشاهدتك مع أصدقائك.', time:'منذ ساعتين', read:false },
+  { id:3, type:'promo', icon:'⭐', iconClass:'promo', title:'عرض خاص لك!', msg:'احصل على اشتراك Filmer Premium بخصم 40% لمدة محدودة. لا تفوّت الفرصة!', time:'منذ 5 ساعات', read:false },
+  { id:4, type:'system', icon:'✅', iconClass:'system', title:'مرحباً بك في Filmer', msg:'تم إنشاء حسابك بنجاح. ابدأ الآن باستكشاف آلاف الأفلام والمسلسلات.', time:'منذ يومين', read:true },
+  { id:5, type:'new', icon:'📺', iconClass:'new', title:'موسم جديد متاح', msg:'الموسم الخامس من مسلسل Stranger Things متاح الآن للمشاهدة!', time:'منذ 3 أيام', read:true },
+  { id:6, type:'update', icon:'🎯', iconClass:'update', title:'تحديث قائمتك', msg:'تمت مزامنة قائمة مشاهدتك عبر جميع أجهزتك بنجاح.', time:'منذ أسبوع', read:true },
+];
+
+const FAQS = [
+  { q:'كيف يمكنني الاشتراك في Filmer؟', a:'يمكنك الاشتراك بالضغط على زر "إنشاء حساب" في أعلى الصفحة. نقدم خططاً مجانية ومدفوعة تناسب جميع الاحتياجات.' },
+  { q:'هل يمكنني مشاهدة المحتوى بدون إنترنت؟', a:'نعم! يمكن لأعضاء Filmer Premium تحميل المحتوى للمشاهدة دون اتصال بالإنترنت على الهاتف والتابلت.' },
+  { q:'ما هي جودات الفيديو المتاحة؟', a:'نوفر جميع الجودات من 480p حتى 4K Ultra HD مع HDR. تعتمد الجودة المتاحة على خطة اشتراكك وسرعة الإنترنت.' },
+  { q:'كيف أضيف محتوى لقائمة مشاهدتي؟', a:'افتح أي فيلم أو مسلسل واضغط على زر "قائمتي" في صفحة التفاصيل. ستجد قائمتك في أي وقت من القائمة الجانبية.' },
+  { q:'هل يمكنني مشاركة الحساب مع العائلة؟', a:'يدعم اشتراك Filmer Family مشاركة الحساب مع 5 أفراد من العائلة، كل فرد بملف شخصي مستقل.' },
+  { q:'كيف أتواصل مع الدعم الفني؟', a:'يمكنك التواصل معنا عبر الدردشة المباشرة، البريد الإلكتروني، أو الهاتف. فريقنا متاح 24/7 لمساعدتك.' },
+];
+
+/* ──────────────────────────────────
+   INIT
+────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  initStats();
+  initGenres();
+  initTop10();
+  initAnimeWorld();
+  initSeriesWorld();
+  initMoviesWorld();
+  renderAll(DATA);
+  initHero();
+  initScroll();
+  buildFilmStrip();
+  spawnParticles();
+  initNotifs();
+  initFAQ();
+  checkSavedLogin();
+});
+
+/* ──────────────────────────────────
+   PAGE NAVIGATION
+────────────────────────────────── */
+function showPage(pageId) {
+  closeSidebar();
+  const current = document.querySelector('.page.active');
+  if (current) { prevPage = current.id; current.classList.remove('active'); }
+  const target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo(0, 0);
+    if (pageId === 'watchlistPage') renderWatchlist();
+    if (pageId === 'profilePage') updateProfilePage();
+    if (pageId === 'searchPage') setTimeout(() => document.getElementById('searchBigQ').focus(), 300);
+  }
+}
+
+function goHome() {
+  closeSidebar();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('homePage').classList.add('active');
+  prevPage = 'homePage';
+}
+
+function goBack() {
+  showPage(prevPage || 'homePage');
+}
+
+/* ──────────────────────────────────
+   AUTH
+────────────────────────────────── */
+function switchAuthTab(tab) {
+  document.getElementById('loginTabBtn').classList.toggle('active', tab === 'login');
+  document.getElementById('registerTabBtn').classList.toggle('active', tab === 'register');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('authTitle').textContent = tab === 'login' ? 'مرحباً بك مجدداً 👋' : 'انضم إلى Filmer ✨';
+  document.getElementById('authSubtitle').textContent = tab === 'login' ? 'سجّل دخولك للوصول لمحتواك المفضل' : 'أنشئ حسابك المجاني الآن';
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('⚠️ يرجى ملء جميع الحقول'); return; }
+  if (!email.includes('@')) { showToast('⚠️ يرجى إدخال بريد إلكتروني صحيح'); return; }
+  setLoggedIn({ name: email.split('@')[0], email });
+  showToast(`🎉 مرحباً بك مجدداً!`);
+  goHome();
+}
+
+function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+  if (!name || !email || !pass || !pass2) { showToast('⚠️ يرجى ملء جميع الحقول'); return; }
+  if (!email.includes('@')) { showToast('⚠️ يرجى إدخال بريد إلكتروني صحيح'); return; }
+  if (pass.length < 8) { showToast('⚠️ كلمة المرور يجب أن تكون 8 أحرف على الأقل'); return; }
+  if (pass !== pass2) { showToast('⚠️ كلمتا المرور غير متطابقتين'); return; }
+  setLoggedIn({ name, email });
+  showToast(`🎉 تم إنشاء حسابك بنجاح، مرحباً ${name}!`);
+  goHome();
+}
+
+function socialLogin(provider) {
+  setLoggedIn({ name: 'مستخدم ' + provider, email: 'user@' + provider.toLowerCase() + '.com' });
+  showToast(`✅ تم الدخول عبر ${provider}`);
+  goHome();
+}
+
+function setLoggedIn(user) {
+  isLoggedIn = true;
+  currentUser = user;
+  localStorage.setItem('filmer_user', JSON.stringify(user));
+  updateNavLogin();
+  updateSidebarUser();
+}
+
+function doLogout() {
+  isLoggedIn = false;
+  currentUser = null;
+  localStorage.removeItem('filmer_user');
+  updateNavLogin();
+  updateSidebarUser();
+  showToast('👋 تم تسجيل الخروج بنجاح');
+  goHome();
+}
+
+function checkSavedLogin() {
+  const saved = localStorage.getItem('filmer_user');
+  if (saved) { try { currentUser = JSON.parse(saved); isLoggedIn = true; updateNavLogin(); updateSidebarUser(); } catch(e) {} }
+}
+
+function updateNavLogin() {
+  const btn = document.getElementById('loginNavBtn');
+  const icon = document.getElementById('loginNavIcon');
+  if (isLoggedIn) {
+    icon.className = 'fas fa-user-check';
+    btn.style.borderColor = 'rgba(232,49,92,0.5)';
+    btn.style.color = 'var(--accent)';
+  } else {
+    icon.className = 'fas fa-user';
+    btn.style.borderColor = '';
+    btn.style.color = '';
+  }
+}
+
+function updateSidebarUser() {
+  const nameEl = document.getElementById('sbUserName');
+  const subEl = document.getElementById('sbUserSub');
+  const avatarEl = document.getElementById('sbAvatar');
+  if (isLoggedIn && currentUser) {
+    nameEl.textContent = currentUser.name;
+    subEl.textContent = currentUser.email;
+    avatarEl.innerHTML = `<span style="font-size:18px;font-weight:900;">${currentUser.name.charAt(0).toUpperCase()}</span>`;
+  } else {
+    nameEl.textContent = 'زائر';
+    subEl.textContent = 'سجّل دخولك للمزيد';
+    avatarEl.innerHTML = '<i class="fas fa-user"></i>';
+  }
+}
+
+function handleLoginNavBtn() {
+  if (isLoggedIn) showPage('profilePage');
+  else showPage('loginPage');
+}
+
+function handleUserClick() {
+  closeSidebar();
+  if (isLoggedIn) showPage('profilePage');
+  else showPage('loginPage');
+}
+
+/* ──────────────────────────────────
+   PROFILE PAGE
+────────────────────────────────── */
+function updateProfilePage() {
+  if (!isLoggedIn || !currentUser) { showPage('loginPage'); return; }
+  document.getElementById('profileName').textContent = currentUser.name;
+  document.getElementById('profileEmail').textContent = currentUser.email;
+  document.getElementById('psWatched').textContent = Math.floor(Math.random()*20)+5;
+  document.getElementById('psWl').textContent = watchlist.length;
+}
+
+function toggleSetting(id, row) {
+  const btn = document.getElementById(id);
+  btn.classList.toggle('on');
+  const label = row.querySelector('.settings-item-label').textContent;
+  const state = btn.classList.contains('on') ? 'مفعّل' : 'معطّل';
+  showToast(`⚙️ ${label}: ${state}`);
+}
+
+/* ──────────────────────────────────
+   NOTIFICATIONS
+────────────────────────────────── */
+function initNotifs() {
+  renderNotifs(NOTIFICATIONS);
+  const unread = NOTIFICATIONS.filter(n => !n.read).length;
+  const badge = document.getElementById('notifBadge');
+  if (badge) badge.textContent = unread > 0 ? unread : '';
+  if (unread === 0 && badge) badge.style.display = 'none';
+}
+
+function renderNotifs(list) {
+  const container = document.getElementById('notifList');
+  if (!container) return;
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-notif"><i class="fas fa-bell-slash"></i><p>لا توجد إشعارات</p></div>`;
+    return;
+  }
+  container.innerHTML = list.map(n => `
+    <div class="notif-item ${n.read ? '' : 'unread'}" onclick="markNotifRead(${n.id})">
+      <div class="notif-icon-wrap ${n.iconClass}">${n.icon}</div>
+      <div class="notif-body">
+        <div class="notif-title">${n.title}</div>
+        <div class="notif-msg">${n.msg}</div>
+        <div class="notif-time"><i class="fas fa-clock" style="font-size:10px;"></i> ${n.time}</div>
+      </div>
+      <div class="notif-dot ${n.read ? 'read' : ''}"></div>
+    </div>
+  `).join('');
+}
+
+function markNotifRead(id) {
+  const n = NOTIFICATIONS.find(x => x.id === id);
+  if (n && !n.read) {
+    n.read = true;
+    renderNotifs(NOTIFICATIONS);
+    const unread = NOTIFICATIONS.filter(x => !x.read).length;
+    const badge = document.getElementById('notifBadge');
+    if (badge) { badge.textContent = unread > 0 ? unread : ''; if (unread === 0) badge.style.display = 'none'; }
+  }
+}
+
+function markAllRead() {
+  NOTIFICATIONS.forEach(n => n.read = true);
+  renderNotifs(NOTIFICATIONS);
+  const badge = document.getElementById('notifBadge');
+  if (badge) { badge.textContent = ''; badge.style.display = 'none'; }
+  showToast('✅ تم تعليم كل الإشعارات كمقروءة');
+}
+
+function filterNotifs(type, btn) {
+  document.querySelectorAll('.notif-ctrl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const list = type === 'unread' ? NOTIFICATIONS.filter(n => !n.read) : NOTIFICATIONS;
+  renderNotifs(list);
+}
+
+/* ──────────────────────────────────
+   FAQ
+────────────────────────────────── */
+function initFAQ() {
+  const container = document.getElementById('faqList');
+  if (!container) return;
+  container.innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item" id="faq${i}" onclick="toggleFAQ(${i})">
+      <div class="faq-q">${f.q} <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i) {
+  const el = document.getElementById('faq' + i);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+/* ──────────────────────────────────
+   SEARCH PAGE
+────────────────────────────────── */
+let searchType = 'all';
+function setSearchType(type, btn) {
+  searchType = type;
+  document.querySelectorAll('.search-filters .genre-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  doPageSearch();
+}
+
+function doPageSearch() {
+  const q = document.getElementById('searchBigQ').value.trim().toLowerCase();
+  const grid = document.getElementById('searchResultsGrid');
+  const label = document.getElementById('searchResultsLabel');
+  if (!q) {
+    grid.innerHTML = '';
+    label.textContent = 'ابحث عن أي محتوى...';
+    return;
+  }
+  const res = DATA.filter(m => {
+    const matchQ = m.titleAr.includes(q) || m.title.toLowerCase().includes(q) || m.genreAr.includes(q);
+    const matchType = searchType === 'all' || m.type === searchType;
+    return matchQ && matchType;
+  });
+  label.textContent = res.length ? `${res.length} نتيجة لـ "${q}"` : `لا توجد نتائج لـ "${q}"`;
+  if (!res.length) {
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1;"><i class="fas fa-search"></i><p>جرب كلمات بحث مختلفة</p></div>`;
+    return;
+  }
+  grid.innerHTML = res.map(m => buildCard(m)).join('');
+}
+
+/* ──────────────────────────────────
+   WATCHLIST PAGE
+────────────────────────────────── */
+function renderWatchlist() {
+  const grid = document.getElementById('watchlistGrid');
+  const count = document.getElementById('wlCount');
+  const items = DATA.filter(m => watchlist.includes(m.id));
+  if (count) count.textContent = `${items.length} عنوان`;
+  if (!items.length) {
+    grid.innerHTML = `<div class="no-results" style="grid-column:1/-1;"><i class="fas fa-bookmark"></i><p>قائمتك فارغة — أضف ما تريد مشاهدته!</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(m => buildCard(m)).join('');
+}
+
+/* ──────────────────────────────────
+   STATS
+────────────────────────────────── */
+function initStats() {
+  const avg = DATA.reduce((s, m) => s + m.rating, 0) / DATA.length;
+  const genres = new Set(DATA.map(m => m.genre));
+  animateNum('sTotal', DATA.length);
+  animateNum('sAvg', avg, 1);
+  animateNum('sGenres', genres.size);
+}
+
+function animateNum(id, target, decimals = 0) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const duration = 1500, start = performance.now();
+  const update = (now) => {
+    const pct = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - pct, 3);
+    el.textContent = (target * ease).toFixed(decimals);
+    if (pct < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+/* ──────────────────────────────────
+   GENRES
+────────────────────────────────── */
+function initGenres() {
+  const map = { 'action':'أكشن','drama':'دراما','sci-fi':'خيال علمي','comedy':'كوميديا','horror':'رعب','thriller':'إثارة','fantasy':'فانتازيا','mystery':'غموض','crime':'جريمة','animation':'رسوم','anime':'أنمي','western':'وسترن','war':'حرب','romance':'رومانسي' };
+  const genres = [...new Set(DATA.map(m => m.genre))];
+  const strip = document.getElementById('genresStrip');
+  genres.forEach(g => {
+    const btn = document.createElement('button');
+    btn.className = 'genre-pill';
+    btn.textContent = map[g] || g;
+    btn.onclick = () => filterGenre(g, btn);
+    strip.appendChild(btn);
+  });
+}
+
+function filterGenre(genre, btn) {
+  activeGenre = genre;
+  document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  applyFilters();
+  document.getElementById('allSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ──────────────────────────────────
+   TOP 10
+────────────────────────────────── */
+function initTop10() {
+  const top = [...DATA].sort((a, b) => b.rating - a.rating).slice(0, 10);
+  const row = document.getElementById('top10Row');
+  row.innerHTML = top.map((m, i) => `
+    <div class="top10-card" onclick='openModal(${escJ(m)})'>
+      <div class="top10-num">${i + 1}</div>
+      <div class="top10-poster">
+        <img src="${m.image}" alt="${m.titleAr}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100%25\\' height=\\'100%25\\' fill=\\'%23161628\\'/></svg>'">
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ──────────────────────────────────
+   ROWS
+────────────────────────────────── */
+function initAnimeWorld() {
+  renderRow('animeRow', DATA.filter(m => m.type === 'anime' || m.genre === 'anime'));
+}
+function initSeriesWorld() {
+  renderRow('seriesRow', DATA.filter(m => m.type === 'series'));
+}
+function initMoviesWorld() {
+  renderRow('moviesRow', DATA.filter(m => m.type === 'movie'));
+}
+function renderRow(id, items) {
+  const c = document.getElementById(id);
+  if (c) c.innerHTML = items.map(m => buildCard(m)).join('');
+}
+
+/* ──────────────────────────────────
+   CARD
+────────────────────────────────── */
+function buildCard(m) {
+  const typeLabel = m.type === 'movie' ? 'فيلم' : m.type === 'anime' ? 'أنمي' : 'مسلسل';
+  return `
+    <div class="card" onclick='openModal(${escJ(m)})'>
+      <div class="card-poster">
+        <img src="${m.image}" alt="${m.titleAr}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\'><rect width=\\'100%25\\' height=\\'100%25\\' fill=\\'%23161628\\'/></svg>'">
+        <div class="card-rating"><i class="fas fa-star"></i> ${m.rating}</div>
+        <span class="card-type-badge ${m.type}">${typeLabel}</span>
+        <div class="card-overlay"></div>
+        <div class="card-play"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${m.titleAr}</div>
+        <div class="card-sub"><span>${m.year}</span><span>•</span><span>${m.genreAr}</span></div>
+      </div>
+    </div>
+  `;
+}
+
+/* ──────────────────────────────────
+   ALL GRID
+────────────────────────────────── */
+function renderAll(items) {
+  const grid = document.getElementById('allGrid');
+  const count = document.getElementById('resultCount');
+  if (!grid) return;
+  if (!items.length) {
+    grid.innerHTML = `<div class="no-results"><i class="fas fa-search"></i><p>لا توجد نتائج مطابقة</p></div>`;
+    if (count) count.textContent = '';
+    return;
+  }
+  if (count) count.textContent = `${items.length} نتيجة`;
+  grid.innerHTML = items.map(m => buildCard(m)).join('');
+}
+
+/* ──────────────────────────────────
+   FILTERS
+────────────────────────────────── */
+function applyFilters() {
+  const q = document.getElementById('searchQ').value.trim().toLowerCase();
+  const type = document.getElementById('typeQ').value;
+  const sort = document.getElementById('sortQ').value;
+  let res = DATA.filter(m => {
+    const matchQ = !q || m.titleAr.includes(q) || m.title.toLowerCase().includes(q) || m.genreAr.includes(q);
+    const matchType = type === 'all' || m.type === type;
+    const matchGenre = activeGenre === 'all' || m.genre === activeGenre || m.type === activeGenre;
+    return matchQ && matchType && matchGenre;
+  });
+  switch (sort) {
+    case 'rating-desc': res.sort((a, b) => b.rating - a.rating); break;
+    case 'year-desc':   res.sort((a, b) => b.year - a.year); break;
+    case 'year-asc':    res.sort((a, b) => a.year - b.year); break;
+    case 'name':        res.sort((a, b) => a.titleAr.localeCompare(b.titleAr, 'ar')); break;
+  }
+  renderAll(res);
+}
+
+function resetFilters() {
+  document.getElementById('searchQ').value = '';
+  document.getElementById('typeQ').value = 'all';
+  document.getElementById('sortQ').value = 'rating-desc';
+  activeGenre = 'all';
+  document.querySelectorAll('.genre-pill').forEach((p, i) => p.classList.toggle('active', i === 0));
+  renderAll(DATA);
+  showToast('تمت إعادة تعيين الفلاتر');
+}
+
+function quickFilter(type) {
+  closeSidebar();
+  const homeActive = document.getElementById('homePage').classList.contains('active');
+  if (!homeActive) goHome();
+  setTimeout(() => {
+    document.getElementById('typeQ').value = type;
+    activeGenre = 'all';
+    applyFilters();
+    document.getElementById('allSection').scrollIntoView({ behavior: 'smooth' });
+  }, homeActive ? 0 : 350);
+}
+
+/* ──────────────────────────────────
+   HERO CAROUSEL
+────────────────────────────────── */
+const heroItems = [
+  DATA.find(m => m.id === 'breaking-bad'),
+  DATA.find(m => m.id === 'dark-knight'),
+  DATA.find(m => m.id === 'aot'),
+  DATA.find(m => m.id === 'got')
+].filter(Boolean);
+
+let heroIdx = 0, heroTimer = null;
+
+function initHero() {
+  buildDots();
+  setHero(0);
+  heroTimer = setInterval(() => setHero((heroIdx + 1) % heroItems.length), 7000);
+}
+
+function buildDots() {
+  const dots = document.getElementById('heroDots');
+  dots.innerHTML = heroItems.map((_, i) =>
+    `<button class="hero-dot${i === 0 ? ' active' : ''}" onclick="setHero(${i})"></button>`
+  ).join('');
+}
+
+function setHero(idx) {
+  heroIdx = idx;
+  const m = heroItems[idx];
+  if (!m) return;
+  const img = document.getElementById('heroImg');
+  img.style.opacity = '0';
+  setTimeout(() => {
+    img.src = m.image;
+    img.style.transition = 'opacity 0.5s';
+    img.onload = () => { img.style.opacity = '0.45'; };
+    img.onerror = () => { img.style.opacity = '0.45'; };
+  }, 250);
+  document.getElementById('heroTitle').textContent = m.titleAr;
+  document.getElementById('heroDesc').textContent = m.desc;
+  document.getElementById('heroTags').innerHTML = `
+    <span class="hero-rating"><i class="fas fa-star"></i> ${m.rating}</span>
+    <span class="hero-tag">${m.genreAr}</span>
+    <span class="hero-tag">${m.year}</span>
+    <span class="hero-tag">${m.type === 'movie' ? 'فيلم' : m.type === 'anime' ? 'أنمي' : 'مسلسل'}</span>
+  `;
+  document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+  currentItem = m;
+}
+
+function heroPlay() { if (currentItem) openModal(currentItem); }
+function heroInfo() { if (currentItem) openModal(currentItem); }
+
+/* ──────────────────────────────────
+   MODAL
+────────────────────────────────── */
+function openModal(m) {
+  if (typeof m === 'string') m = JSON.parse(m);
+  currentItem = m;
+  document.getElementById('modalImg').src = m.image;
+  document.getElementById('modalTitle').textContent = m.titleAr;
+  document.getElementById('modalDesc').textContent = m.desc;
+  const typeLabel = m.type === 'movie' ? 'فيلم' : m.type === 'anime' ? 'أنمي' : 'مسلسل';
+  const badge = document.getElementById('modalTypeBadge');
+  badge.textContent = typeLabel;
+  badge.style.cssText = m.type === 'anime' ? 'background:rgba(123,47,255,0.9);color:#fff;' : m.type === 'movie' ? 'background:rgba(232,49,92,0.9);color:#fff;' : 'background:rgba(0,184,217,0.9);color:#fff;';
+  document.getElementById('modalRatingBig').textContent = m.rating.toFixed(1);
+  const fullStars = Math.floor(m.rating / 2);
+  const halfStar = (m.rating / 2 - fullStars) >= 0.4;
+  let starsHTML = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < fullStars) starsHTML += '<span class="rating-star filled"><i class="fas fa-star"></i></span>';
+    else if (i === fullStars && halfStar) starsHTML += '<span class="rating-star half"><i class="fas fa-star-half-alt"></i></span>';
+    else starsHTML += '<span class="rating-star empty"><i class="fas fa-star"></i></span>';
+  }
+  document.getElementById('modalStars').innerHTML = starsHTML;
+  const age = m.ageRating || '13+';
+  const ageClass = age === 'للجميع' ? 'age-all' : age.startsWith('7') ? 'age-7' : age.startsWith('13') ? 'age-13' : age.startsWith('16') ? 'age-16' : 'age-18';
+  const ageEl = document.getElementById('modalAgeBadge');
+  ageEl.className = `age-badge ${ageClass}`;
+  ageEl.innerHTML = `<i class="fas fa-shield-alt"></i> ${age}`;
+  document.getElementById('modalMeta').innerHTML = `
+    <span class="modal-meta-item"><i class="fas fa-calendar-alt"></i> ${m.year}</span>
+    <span class="modal-meta-item"><i class="fas fa-tag"></i> ${m.genreAr}</span>
+    <span class="modal-meta-item"><i class="fas fa-globe"></i> ${m.country || 'غير محدد'}</span>
+    <span class="modal-meta-item"><i class="fas fa-language"></i> ${m.language || 'إنجليزي'}</span>
+  `;
+  let infoHTML = `
+    <div class="info-cell"><div class="info-cell-label"><i class="fas fa-clock"></i> المدة</div><div class="info-cell-value">${m.duration || 'غير محدد'}</div></div>
+    <div class="info-cell"><div class="info-cell-label"><i class="fas fa-video"></i> المخرج</div><div class="info-cell-value">${m.director || 'غير محدد'}</div></div>
+  `;
+  if (m.type !== 'movie') {
+    infoHTML += `
+      <div class="info-cell"><div class="info-cell-label"><i class="fas fa-layer-group"></i> المواسم</div><div class="info-cell-value">${m.seasons || '-'} موسم</div></div>
+      <div class="info-cell"><div class="info-cell-label"><i class="fas fa-list-ol"></i> الحلقات</div><div class="info-cell-value">${m.episodes || '-'} حلقة</div></div>
+    `;
+  } else {
+    infoHTML += `
+      <div class="info-cell"><div class="info-cell-label"><i class="fas fa-film"></i> النوع</div><div class="info-cell-value">${m.genreAr}</div></div>
+      <div class="info-cell"><div class="info-cell-label"><i class="fas fa-flag"></i> البلد</div><div class="info-cell-value">${m.country || 'غير محدد'}</div></div>
+    `;
+  }
+  document.getElementById('modalInfoGrid').innerHTML = infoHTML;
+  const castSection = document.getElementById('modalCastSection');
+  const castList = document.getElementById('modalCastList');
+  if (m.cast) {
+    castSection.style.display = 'block';
+    castList.innerHTML = m.cast.split('،').map(c => `<span class="cast-chip">${c.trim()}</span>`).join('');
+  } else {
+    castSection.style.display = 'none';
+  }
+  document.getElementById('modalTags').innerHTML = [m.genreAr, typeLabel, m.year, m.ageRating].filter(Boolean).map(t => `<span class="modal-tag">${t}</span>`).join('');
+  updateWlBtn();
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function bgCloseModal(e) { if (e.target === document.getElementById('modalBg')) closeModal(); }
+
+function playCurrent() { showToast(`▶ جاري تشغيل: ${currentItem?.titleAr || ''}`); }
+
+function toggleWatchlist() {
+  if (!currentItem) return;
+  if (!isLoggedIn) { showToast('⚠️ يجب تسجيل الدخول أولاً'); closeModal(); showPage('loginPage'); return; }
+  const i = watchlist.indexOf(currentItem.id);
+  if (i === -1) { watchlist.push(currentItem.id); showToast('✅ تمت الإضافة إلى قائمة المشاهدة'); }
+  else { watchlist.splice(i, 1); showToast('🗑️ تمت الإزالة من قائمة المشاهدة'); }
+  localStorage.setItem('filmer_wl', JSON.stringify(watchlist));
+  updateWlBtn();
+}
+
+function updateWlBtn() {
+  const inList = currentItem && watchlist.includes(currentItem.id);
+  const btn = document.getElementById('wlBtn');
+  if (btn) btn.innerHTML = inList ? '<i class="fas fa-check"></i> في القائمة' : '<i class="fas fa-plus"></i> قائمتي';
+}
+
+function shareItem() {
+  const txt = `شاهد ${currentItem?.titleAr} على Filmer 🎬`;
+  if (navigator.share) navigator.share({ title: txt, url: location.href });
+  else navigator.clipboard.writeText(location.href).then(() => showToast('📋 تم نسخ الرابط'));
+}
+
+/* ──────────────────────────────────
+   SIDEBAR
+────────────────────────────────── */
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('active');
+  document.getElementById('sidebarOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('active');
+  document.getElementById('sidebarOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function navTo(id) {
+  const el = document.querySelector(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ──────────────────────────────────
+   TOAST
+────────────────────────────────── */
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ──────────────────────────────────
+   SCROLL
+────────────────────────────────── */
+function initScroll() {
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+  }, { passive: true });
+}
+
+/* ──────────────────────────────────
+   DECORATIONS
+────────────────────────────────── */
+function buildFilmStrip() {
+  const strip = document.getElementById('filmStrip');
+  if (!strip) return;
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('div');
+    d.className = 'film-hole';
+    strip.appendChild(d);
+  }
+}
+
+function spawnParticles() {
+  const container = document.getElementById('animeParticles');
+  if (!container) return;
+  container.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden;';
+  const colors = ['rgba(123,47,255,0.7)', 'rgba(255,107,157,0.7)', 'rgba(180,100,255,0.6)'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    const size = Math.random() * 6 + 3;
+    p.className = 'anime-particle';
+    p.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;bottom:-20px;animation-duration:${Math.random()*8+6}s;animation-delay:${Math.random()*6}s;`;
+    container.appendChild(p);
+  }
+}
+
+/* ──────────────────────────────────
+   KEYBOARD
+────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeSidebar(); }
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); showPage('searchPage'); }
+});
+
+/* ──────────────────────────────────
+   HELPERS
+────────────────────────────────── */
+function escJ(obj) {
+  return JSON.stringify(obj).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+</script>
+</body>
+</html>
